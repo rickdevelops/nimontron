@@ -16,9 +16,9 @@
      soon: true = shown on the site but not payable yet. Remove it (and the "Opening soon" label in index.html) when the plan opens. */
   var PLANS = {
     basic: { en: "Basic", bn: "বেসিক", price: 499, fullOnly: true },
-    starter: { en: "Starter", bn: "স্টার্টার", price: 999, soon: true },
-    classic: { en: "Classic", bn: "ক্লাসিক", price: 1999, soon: true },
-    royal: { en: "Royal", bn: "রয়্যাল", price: 7999, soon: true }
+    starter: { en: "Starter", bn: "স্টার্টার", price: 999, fullOnly: true, prebook: true },
+    classic: { en: "Classic", bn: "ক্লাসিক", price: 1999, fullOnly: true, prebook: true },
+    royal: { en: "Royal", bn: "রয়্যাল", price: 7999, fullOnly: true, prebook: true }
   };
 
   var T = {
@@ -26,6 +26,7 @@
       full: "Pay in full", fullSub: "Nothing to pay on delivery", best: "Best choice",
       half: "Pay 50% now", halfSub: function (r) { return "then " + r + " on delivery"; },
       refund: "Work starts when you pay. If you cancel, you get half back.",
+      prebook: "Some features are still being built. If we can't deliver for your date, you get all your money back.",
       secure: "Secure payment by Razorpay · UPI, cards, net banking, wallets",
       perkLead: "Pay in full and get: ", pkg: "Package", close: "Close", tryAgain: "Try again", maybeLater: "Maybe later",
       opening: "Opening secure checkout…", confirming: "Confirming your payment…",
@@ -58,6 +59,7 @@
     bn: {
       full: "পুরো টাকা দিন", fullSub: "ডেলিভারির সময় আর কিছু দিতে হবে না", best: "সেরা পছন্দ",
       half: "এখন ৫০% দিন", halfSub: function (r) { return "বাকি " + r + " ডেলিভারির সময়"; },
+      prebook: "কিছু ফিচার এখনও তৈরি হচ্ছে। আপনার তারিখে দিতে না পারলে পুরো টাকা ফেরত।",
       refund: "টাকা দিলেই কাজ শুরু হয়। বাতিল করলে অর্ধেক ফেরত পাবেন।",
       secure: "রেজরপে-র নিরাপদ পেমেন্ট · ইউপিআই, কার্ড, নেট ব্যাংকিং, ওয়ালেট",
       perkLead: "পুরোটা দিলে পাবেন: ", pkg: "প্যাকেজ", close: "বন্ধ করুন", tryAgain: "আবার চেষ্টা করুন", maybeLater: "পরে করব",
@@ -498,6 +500,7 @@
       var foot = el("div", "np-foot");
       cta.parentNode.insertBefore(foot, cta);
       foot.appendChild(payButtons(plan, plan === "classic"));
+      if (PLANS[plan].prebook) { var pre = el("p", "np-refund"); foot.appendChild(pre); var say = function () { pre.textContent = tx().prebook; }; renderers.push(say); say(); }
       var sec = el("p", "np-sec"); foot.appendChild(sec);
       renderers.push(function () { sec.textContent = tx().secure; }); sec.textContent = tx().secure;
       foot.appendChild(cta);

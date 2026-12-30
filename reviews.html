@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Reviews · Nimontron</title>
+<meta name="description" content="What couples say about their Nimontron invitation website, and where to leave your own review.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root { --paper: #FBF6EC; --ink: #22141C; --soft: #6B5A60; --red: #C0262D; --line: #EADFCB; --f-display: "Young Serif", Georgia, serif; --f-body: "Figtree", system-ui, sans-serif; }
+@media (prefers-color-scheme: dark) { :root { --paper: #1A0A10; --ink: #FBF3E4; --soft: #C9B8BE; --red: #F0565C; --line: #3A1F2B; color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.04rem/1.65 var(--f-body); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 18px; }
+.top { padding-block: 16px; border-bottom: 1px solid var(--line); }
+.top a { font: 600 1.05rem var(--f-body); text-decoration: none; color: var(--red); }
+h1 { font: 400 clamp(1.9rem, 5vw, 2.5rem)/1.15 var(--f-display); margin: 34px 0 6px; }
+h2 { font: 400 1.35rem/1.25 var(--f-display); margin: 30px 0 6px; }
+.updated { color: var(--soft); font-size: .92rem; margin: 0 0 18px; }
+p { margin: 0 0 12px; } a { color: var(--red); }
+footer { margin-top: 44px; padding-block: 24px 40px; border-top: 1px solid var(--line); color: var(--soft); font-size: .92rem; }
+footer a { color: inherit; }
+</style>
+<style>
+.card{border:1px solid var(--line);border-radius:18px;padding:20px;margin:22px 0}
+.card q{font:italic 400 1.3rem/1.45 var(--f-display);display:block}.card small{display:block;margin-top:10px;color:var(--soft)}
+form{display:grid;gap:14px}label{display:grid;gap:4px;font-weight:600;font-size:.95rem}
+input,select,textarea{font:inherit;font-weight:400;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:#22141C;width:100%}
+.ok{display:flex;gap:10px;align-items:flex-start;font-weight:400;min-height:48px}.ok input{width:22px;height:22px;flex:none}
+button{font:600 1rem var(--f-body);min-height:50px;border:0;border-radius:999px;background:#C0262D;color:#fff;cursor:pointer}
+.top a{display:inline-block;min-height:44px;line-height:44px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a href="index.html">&larr; Nimontron</a></header>
+  <main>
+    <h1>What couples say</h1>
+    <p>Only reviews from people we have made a website for. We read each one before it appears here.</p>
+    <div class="card">
+      <q>The website is amazing. Everybody is loving it.</q>
+      <small>Arnab &amp; Srijita · our first couple · Auckland and Kolkata</small>
+    </div>
+    <h2>Write a review · আপনার মতামত লিখুন</h2>
+    <p>Takes a minute. For a photo, send it to us on <a href="https://ig.me/m/nimontron_web" target="_blank" rel="noopener">Instagram</a>.</p>
+    <form id="rv">
+      <input type="hidden" name="access_key" value="edf0750b-e237-4179-bb66-22ac0040a6c5">
+      <input type="hidden" name="subject" value="Nimontron REVIEW to approve">
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+      <label>Your name, as it should appear<input name="name" required maxlength="80" autocomplete="name"></label>
+      <label>City (optional)<input name="city" maxlength="60"></label>
+      <label>Rating<select name="rating" required><option value="">Choose</option><option>5 - Loved it</option><option>4 - Good</option><option>3 - Okay</option><option>2 - Not great</option><option>1 - Poor</option></select></label>
+      <label>Your review<textarea name="review" rows="4" required maxlength="600"></textarea></label>
+      <label class="ok"><input type="checkbox" name="consent" value="yes" required> You may publish my name, city, rating and review on this website.</label>
+      <button type="submit">Send review</button>
+      <p id="rv-out" role="status"></p>
+    </form>
+  </main>
+  <footer><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="index.html">Home</a></footer>
+</div>
+<script>
+(function(){var f=document.getElementById('rv'),o=document.getElementById('rv-out'),b=f.querySelector('button');
+f.addEventListener('submit',function(e){e.preventDefault();b.disabled=true;o.textContent='Sending...';
+fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)})
+.then(function(r){return r.json()}).then(function(d){if(!d.success)throw 0;f.reset();o.textContent='Thank you! It will appear here after we read it.'})
+.catch(function(){o.textContent="Couldn't send just now. Please try again, or message us on Instagram @nimontron_web."})
+.then(function(){b.disabled=false})})})();
+</script>
+</body>
+</html>
