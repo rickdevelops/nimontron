@@ -12,8 +12,9 @@ const MIN_PAISE = 100;
 
 /* Rupees. Keep in sync with the packages on the website. */
 const PLANS = Object.freeze({
-  mini: { name: "Mini", price: 699 },
-  starter: { name: "Starter", price: 1499 },
+  basic: { name: "Basic", price: 499, fullOnly: true },
+  mini: { name: "Mini", price: 699 }, // no longer sold; delete once the new site is live
+  starter: { name: "Starter", price: 999 },
   classic: { name: "Classic", price: 1999 },
   royal: { name: "Royal", price: 7999 },
 });
@@ -72,6 +73,8 @@ async function createOrder(request, env, cors) {
 
   if (typeof plan !== "string" || !Object.hasOwn(PLANS, plan)) return json({ error: "Unknown plan" }, 400, cors);
   if (!MODES.includes(mode)) return json({ error: "Mode must be full or deposit" }, 400, cors);
+
+  if (PLANS[plan].fullOnly && mode !== "full") return json({ error: "This plan is paid in full" }, 400, cors);
 
   const amount = amountFor(plan, mode);
   if (amount < MIN_PAISE) return json({ error: "Amount must be at least 100 paise" }, 400, cors);

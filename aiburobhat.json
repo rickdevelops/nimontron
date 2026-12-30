@@ -17,8 +17,8 @@
     {
       "id": "aiburobhat", "name": { "bn": "আইবুড়োভাত", "en": "Aiburobhat" },
       "note": { "bn": "দুপুরের ভোজ, বাড়িতেই", "en": "Lunch at home" },
-      "date": "2026-12-01", "time": "12:30", "hours": 4,
-      "bengaliDate": { "bn": "১৫ অগ্রহায়ণ ১৪৩৩", "en": "15 Agrahayan 1433" },
+      "date": "2027-02-12", "time": "12:30", "hours": 4,
+      "bengaliDate": { "bn": "২৮ মাঘ ১৪৩৩", "en": "28 Magh 1433" },
       "venue": {
         "name": { "bn": "মিত্র বাড়ি", "en": "The Mitra home" },
         "address": { "bn": "৯ লেক প্লেস, কালীঘাট, কলকাতা ৭০০০২৯", "en": "9 Lake Place, Kalighat, Kolkata 700029" },

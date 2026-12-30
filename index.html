@@ -11,9 +11,9 @@
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#1A0A10">
 <title>Nimontron · Bengali wedding invitation websites</title>
-<meta name="description" content="Bengali-first wedding and event invitation websites. Bengali and English, one-tap RSVP, venue map, your own domain. Free preview with your names.">
+<meta name="description" content="Bengali-first wedding and event invitation websites. Bengali and English, venue on Google Maps, one link to share on WhatsApp. From ₹499.">
 <meta property="og:title" content="Nimontron · Your invitation, as a beautiful website">
-<meta property="og:description" content="Bengali and English, one-tap RSVP, venue map. Free preview with your names.">
+<meta property="og:description" content="Bengali and English, venue on Google Maps, one link to share on WhatsApp. From ₹499.">
 <meta property="og:image" content="https://nimontron.shop/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -334,6 +334,53 @@ html[lang="bn"] .hero h1 { line-height: 1.24; font-size: clamp(2.2rem, 4.8vw, 3.
 html[lang="bn"] .hero h1 em { font-style: normal; }
 html[lang="bn"] body { line-height: 1.7; }
 
+a.offer { text-decoration: none; color: inherit; }
+#plan-basic { scroll-margin-top: 90px; }
+/* 30 Dec: phone and tablet touch targets */
+.mark, header .lnk { min-height: 44px; display: inline-flex; align-items: center; }
+header .lang { height: 46px; }
+.try input { font-size: max(16px, 1.05rem); }
+@media (pointer: coarse), (max-width: 860px) {
+  #faq summary { padding-block: 9px; min-height: 48px; }
+  .fine a, .plans a, .plan .for a, footer a { display: inline-block; padding-block: 10px; }
+  .btn { min-height: 48px; }
+}
+/* 30 Dec: button labels stay centred, plans sit two by two on tablets */
+.plan .btn { display: flex; align-items: center; justify-content: center; }
+@media (min-width: 700px) and (max-width: 1023px) { .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; } }
+/* 30 Dec additions: plan tags, sharing, names, comparison, mosaic */
+.tg { justify-self: start; font-size: .8rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #E9F3E4; color: #2C5A25; }
+.tg-s { background: #FCEBCB; color: #6E4708; } .tg-c { background: #F8DEDB; color: #8E1B21; } .tg-r { background: var(--night2); color: var(--gold2); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+.two h2, .try h2 { font-size: clamp(1.9rem, 4.2vw, 2.8rem); line-height: 1.1; margin: 12px 0 14px; }
+.lead { color: var(--soft); font-size: 1.08rem; } .dark .lead { color: color-mix(in srgb, var(--cream) 86%, transparent); }
+.share { background: var(--tint); }
+.chat { background: #FBF6EC; color: var(--ink); border: 1px solid var(--line); border-radius: 28px; padding: 22px 18px; display: grid; gap: 12px; max-width: 420px; width: 100%; justify-self: center; box-shadow: 0 30px 50px -40px rgba(60, 20, 30, .7); }
+.chat .day { justify-self: center; font-size: .85rem; color: var(--soft); }
+.bub { max-width: 84%; padding: 8px; border-radius: 18px; display: grid; gap: 8px; } .bub > span { padding: 0 6px 4px; font-size: .97rem; line-height: 1.4; }
+.bub.out { justify-self: end; background: #F6D9D2; border-bottom-right-radius: 5px; } .bub.in { justify-self: start; background: #fff; border-bottom-left-radius: 5px; } .bub.in > span { padding-top: 4px; }
+.bub .card { background: #fff; border-radius: 12px; overflow: hidden; } .bub .card img { display: block; width: 100%; height: 190px; object-fit: cover; object-position: 50% 38%; }
+.bub .card div { padding: 10px 12px; display: grid; } .bub .card small { color: var(--soft); }
+.names-sec { padding-top: 0; }
+.try { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(24px, 4.5vw, 52px); border-radius: 28px; background: linear-gradient(135deg, #FFF8EA, #F6E6C6); border: 1px solid #EBD3A3; }
+.try .fields { display: grid; gap: 8px; } .try label { font-weight: 600; font-size: .95rem; margin-top: 6px; }
+.try input { font: 500 1.05rem/1.2 var(--f-body); padding: 14px 16px; border-radius: 14px; border: 1px solid #D9BE8C; background: #fff; color: var(--ink); width: 100%; min-width: 0; } .try .btn { margin-top: 12px; }
+.soon { display: inline-block; font-size: .8rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--tint); color: #6E4708; margin-bottom: 10px; } .soon.now { background: #E9F3E4; color: #2C5A25; }
+.cmp { margin-top: 36px; } .cmp h3 { font-size: 1.6rem; margin-bottom: 14px; }
+.cmp-x { overflow-x: auto; border: 1px solid var(--line); border-radius: 20px; background: var(--sheet); }
+.cmp table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: .97rem; } .cmp th, .cmp td { padding: 11px 14px; text-align: center; border-top: 1px solid var(--line); }
+.cmp thead th, .cmp thead td { border-top: 0; font: 600 1.1rem/1.2 var(--f-display); background: var(--tint); } .cmp tbody th { text-align: left; font-weight: 600; position: sticky; left: 0; background: var(--sheet); }
+.cmp .y { color: #2C6E2F; font-weight: 700; } .cmp .n { color: #8d7d80; }
+.mos-pic { display: block; border-radius: 18px; overflow: hidden; box-shadow: 0 40px 70px -30px rgba(0, 0, 0, .9), 0 0 0 1px rgba(233, 182, 90, .4); } .mos-pic img { display: block; width: 100%; height: auto; }
+.mos .fine { margin-top: 22px; }
+.need { margin-top: 16px; padding: 12px 16px; border-radius: 14px; border: 1px solid rgba(233, 182, 90, .6); background: rgba(233, 182, 90, .14); font-weight: 600; }
+@media (max-width: 560px) {
+  .feat .ico { grid-row: span 3; } .feat .tg, .feat h3, .feat p { grid-column: 2; }
+  .cmp table { min-width: 0; table-layout: fixed; font-size: .77rem; line-height: 1.3; } .cmp th, .cmp td { padding: 9px 3px; } .cmp thead th { font-size: .82rem; }
+  .cmp thead td { width: 31%; } .cmp tbody th { padding-left: 10px; overflow-wrap: break-word; }
+}
+@media (max-width: 860px) { .two, .try { grid-template-columns: 1fr; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
@@ -344,8 +391,8 @@ html[lang="bn"] body { line-height: 1.7; }
 </style>
 <link rel="canonical" href="https://nimontron.shop/">
 <meta property="og:url" content="https://nimontron.shop/">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nimontron.shop/#org","name":"Nimontron","alternateName":"নিমন্ত্রণ","url":"https://nimontron.shop/","logo":"https://nimontron.shop/favicon-512.png","sameAs":["https://www.instagram.com/nimontron_web/","https://www.facebook.com/profile.php?id=61596059438661","https://www.youtube.com/@nimontron_web"]},{"@type":"Service","name":"Bengali wedding invitation websites","serviceType":"Wedding and event invitation website","provider":{"@id":"https://nimontron.shop/#org"},"areaServed":["Kolkata","West Bengal","India"],"offers":[{"@type":"Offer","name":"Mini","price":"699","priceCurrency":"INR"},{"@type":"Offer","name":"Starter","price":"1499","priceCurrency":"INR"},{"@type":"Offer","name":"Classic (founding price)","price":"1999","priceCurrency":"INR"},{"@type":"Offer","name":"Royal","price":"7999","priceCurrency":"INR"},{"@type":"Offer","name":"Wedding vendor website (founding price)","price":"2499","priceCurrency":"INR"}]}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can elders use it?","acceptedAnswer":{"@type":"Answer","text":"Yes. It opens from WhatsApp like any link, the text is large, and Bengali is one tap away. No app, no login."}},{"@type":"Question","name":"Can we still print cards?","acceptedAnswer":{"@type":"Answer","text":"Yes. Classic and Royal include a QR code you can put on your printed card so guests open the site from it."}},{"@type":"Question","name":"How long does it stay live?","acceptedAnswer":{"@type":"Answer","text":"Mini and Starter stay live until one month after your event, Classic until three months after your last event, and Royal for one year with your own web address. An invitation is for the days before the event, so we keep it short and simple."}},{"@type":"Question","name":"Can we have our own domain name?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tell us the name you want and we'll check what's available and quote the price. It may be .in or .online rather than .com."}},{"@type":"Question","name":"What do you need from us?","acceptedAnswer":{"@type":"Answer","text":"Names, event dates and times, venues, and the family names to print. Photos are optional."}},{"@type":"Question","name":"Who sees the RSVP replies?","acceptedAnswer":{"@type":"Answer","text":"Only you. Replies go to your email. We delete RSVP data 90 days after the event."}},{"@type":"Question","name":"Can you do other ceremonies?","acceptedAnswer":{"@type":"Answer","text":"Yes: Annaprashan, Griha Probesh, birthdays and anniversaries. Message us with the date."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nimontron.shop/#org","name":"Nimontron","alternateName":"নিমন্ত্রণ","url":"https://nimontron.shop/","logo":"https://nimontron.shop/favicon-512.png","sameAs":["https://www.instagram.com/nimontron_web/","https://www.facebook.com/profile.php?id=61596059438661","https://www.youtube.com/@nimontron_web"]},{"@type":"Service","name":"Bengali wedding invitation websites","serviceType":"Wedding and event invitation website","provider":{"@id":"https://nimontron.shop/#org"},"areaServed":["Kolkata","West Bengal","India"],"offers":[{"@type":"Offer","name":"Basic","price":"499","priceCurrency":"INR"},{"@type":"Offer","name":"Starter","price":"999","priceCurrency":"INR"},{"@type":"Offer","name":"Classic (founding price)","price":"1999","priceCurrency":"INR"},{"@type":"Offer","name":"Royal","price":"7999","priceCurrency":"INR"},{"@type":"Offer","name":"Wedding vendor website (founding price)","price":"2499","priceCurrency":"INR"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can elders use it?","acceptedAnswer":{"@type":"Answer","text":"Yes. It opens from WhatsApp like any link, the text is large, and Bengali is one tap away. No app, no login."}},{"@type":"Question","name":"Can we still print cards?","acceptedAnswer":{"@type":"Answer","text":"Yes. Classic and Royal include a QR code for your printed card, and Starter can add one for ₹299. We can also design a printable card (PDF) for ₹499."}},{"@type":"Question","name":"How long does it stay live?","acceptedAnswer":{"@type":"Answer","text":"Basic, Starter and Classic stay live until three months after your last event. Royal stays live for one year, on your own web address."}},{"@type":"Question","name":"Can we have our own domain name?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tell us the name you want and we'll check what's available and quote the price. It may be .in or .online rather than .com."}},{"@type":"Question","name":"What do you need from us?","acceptedAnswer":{"@type":"Answer","text":"Names, event date and time, and the venue. For Classic and Royal, your photos too."}},{"@type":"Question","name":"Do guests reply on the site?","acceptedAnswer":{"@type":"Answer","text":"From the Starter plan, yes. Replies come to your email, and we delete them from our side 90 days after the event. Basic has no reply form, so guests simply reply to your message."}},{"@type":"Question","name":"Can you do other ceremonies?","acceptedAnswer":{"@type":"Answer","text":"Yes: Annaprashan, Griha Probesh, birthdays and anniversaries. Message us with the date."}}]}</script>
 </head>
 <body>
 <div id="loader" aria-hidden="true"><div class="ld-seal">ন</div><div class="ld-word">নিমন্ত্রণ</div><div class="ld-bar"><i></i></div></div>
@@ -354,9 +401,9 @@ html[lang="bn"] body { line-height: 1.7; }
   <div class="wrap">
     <a class="mark" href="#top" aria-label="Nimontron home"><span class="seal-mini" aria-hidden="true">ন</span><span class="bn">নিমন্ত্রণ</span><span class="en">Nimontron</span></a>
     <nav aria-label="Main">
-      <a class="lnk" href="free-invitation-maker.html?ref=nav" data-i18n="nav.free">Free invite maker</a>
       <a class="lnk" href="#demos" data-i18n="nav.demos">Demos</a>
       <a class="lnk" href="#packages" data-i18n="nav.pack">Packages</a>
+      <a class="lnk" href="#mosaic" data-i18n="nav.mos">Photo mosaic</a>
       <a class="lnk" href="#faq" data-i18n="nav.faq">FAQ</a>
       <label class="lang" title="Language / ভাষা">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>
@@ -379,19 +426,17 @@ html[lang="bn"] body { line-height: 1.7; }
       <div>
         <p class="eyebrow" data-i18n="hero.eyebrow">Bengali-first invitation websites</p>
         <h1 data-i18n="hero.h1">Your wedding invitation, as a beautiful website. <em>In Bengali and English.</em></h1>
-        <p class="lede" data-i18n="hero.lede">Guests RSVP in one tap, find the venue on a map, and see every ceremony from Aiburobhat to Bou Bhat. Usually ready in 48 hours, shared on WhatsApp like any link.</p>
+        <p class="lede" data-i18n="hero.lede">Your names, date and venue on Google Maps, in one link you send on WhatsApp. Usually ready in 48 hours.</p>
         <div class="cta-row">
-          <a class="btn btn-wa js-wa" href="#" data-msg="preview" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 1.8.5 3.5 1.4 5L2 22l5.1-1.5c1.5.8 3.1 1.2 4.9 1.2 5.4 0 9.8-4.4 9.8-9.8S17.4 2.2 12 2.2Zm0 17.7c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .9.9-2.9-.2-.3A7.9 7.9 0 1 1 12 19.9Zm-3.9-9.4c.3-.9 1.3-1.6 2.3-1.3l.8.3c.3.1.5.4.5.7l-.2 1c0 .2.1.4.3.5.7.5 1.4.9 2.2 1.1.2.1.4 0 .5-.2l.5-.8c.2-.3.5-.4.8-.3l.9.4c.9.4 1.3 1.5.8 2.4-.5.9-1.5 1.3-2.5 1.1a8.8 8.8 0 0 1-6-4.2c-.3-.6-.4-1.2-.2-1.7Z"/></svg>
-            <span data-i18n="hero.cta">Get a free preview with your names</span></a>
+          <a class="btn btn-wa" href="#names">
+            <span data-i18n="hero.cta">See your names on it</span></a>
           <a class="btn btn-ghost" href="#demos" data-i18n="hero.see">See the demos</a>
         </div>
-        <p class="fine" data-i18n="hero.fine">Send us your names and date<span class="js-via"></span>. Your personal preview arrives within a few hours and stays live for 48.</p>
-        <div class="offer">
-          <div class="seal" data-i18n="price.classic">₹1,999</div>
-          <div><b data-i18n="offer.b">Founding couples: Classic at ₹1,999</b><span data-i18n="offer.s">Founding price for the first 10 couples · 50% to book</span></div>
-        </div>
-        <p class="fine"><a href="free-invitation-maker.html?ref=home" data-i18n="hero.free">New: make a free invitation link in 60 seconds →</a></p>
+        <p class="fine" data-i18n="hero.fine">Questions? Message us<span class="js-via"></span>. We usually reply within a few hours.</p>
+        <a class="offer" href="#plan-basic">
+          <div class="seal" data-i18n="price.basic">₹499</div>
+          <div><b data-i18n="offer.b">Basic plan at ₹499</b><span data-i18n="offer.s">One event, your names, date and Google Map</span></div>
+        </a>
         <p class="fine"><a href="checklist.html" data-i18n="hero.check">Free Biye checklist: what to buy and book, in Bangla + English →</a></p>
       </div>
 
@@ -443,12 +488,30 @@ html[lang="bn"] body { line-height: 1.7; }
         <h2 data-i18n="feat.h2">Everything a printed card can't do, and the elders can still use it.</h2>
       </div>
       <div class="feats">
-        <div class="feat tilt rv" style="--i:0"><div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8h12M10 5v3M6 8c1 5 5 9 9 10M14 8c-1 5-5 9-9 10M17 27l6-15 6 15M19 22h8"/></svg></div><h3 data-i18n="f1h">Bengali and English</h3><p data-i18n="f1p">One tap switches every word. Elders read it in Bangla, colleagues in English.</p></div>
-        <div class="feat tilt rv" style="--i:1"><div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="5"/><path d="m10 16 4 4 8-9"/></svg></div><h3 data-i18n="f2h">One-tap RSVP</h3><p data-i18n="f2p">Guests reply from WhatsApp. You get every answer by email with head counts per event.</p></div>
-        <div class="feat tilt rv" style="--i:2"><div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28s-9-8.3-9-15a9 9 0 0 1 18 0c0 6.7-9 15-9 15Z"/><circle cx="16" cy="13" r="3"/></svg></div><h3 data-i18n="f3h">Venue map with landmarks</h3><p data-i18n="f3p">“Near Karunamoyee bus stand” beats a pin. One button opens full Google Maps.</p></div>
-        <div class="feat tilt rv" style="--i:0"><div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 19a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-1 1M19 13a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l1-1"/></svg></div><h3 data-i18n="f4h">A link for each side</h3><p data-i18n="f4p">The bride's family sends Biye, the groom's family sends Bou Bhat. Same site, different events.</p></div>
-        <div class="feat tilt rv" style="--i:1"><div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="7" width="22" height="20" rx="4"/><path d="M5 13h22M11 4v6M21 4v6M11 19h4"/></svg></div><h3 data-i18n="f5h">Bengali dates and lagna</h3><p data-i18n="f5p">Agrahayan dates and the lagna time sit beside the English date, the way a card should.</p></div>
-        <div class="feat tilt rv" style="--i:2"><div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="6" width="8" height="8" rx="1"/><rect x="18" y="6" width="8" height="8" rx="1"/><rect x="6" y="18" width="8" height="8" rx="1"/><path d="M18 18h3v3h-3zM23 23h3v3h-3zM18 24v2M24 18h2"/></svg></div><h3 data-i18n="f6h">QR for printed cards</h3><p data-i18n="f6p">Still printing cards for the elders? We add a QR code that opens the site.</p></div>
+        <div class="feat tilt rv" style="--i:0"><div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8h12M10 5v3M6 8c1 5 5 9 9 10M14 8c-1 5-5 9-9 10M17 27l6-15 6 15M19 22h8"/></svg></div><span class="tg tg-a" data-i18n="tg.a">In every plan</span><h3 data-i18n="f1h">Bengali and English</h3><p data-i18n="f1p">One tap switches every word. Elders read it in Bangla, colleagues in English.</p></div>
+        <div class="feat tilt rv" style="--i:1"><div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28s-9-8.3-9-15a9 9 0 0 1 18 0c0 6.7-9 15-9 15Z"/><circle cx="16" cy="13" r="3"/></svg></div><span class="tg tg-a" data-i18n="tg.a">In every plan</span><h3 data-i18n="f2h">Venue on Google Maps</h3><p data-i18n="f2p">One tap and the driver knows where to go. From Starter, we also draw a map with nearby landmarks.</p></div>
+        <div class="feat tilt rv" style="--i:2"><div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="7" width="22" height="20" rx="4"/><path d="M5 13h22M11 4v6M21 4v6M11 19h4"/></svg></div><span class="tg tg-a" data-i18n="tg.a">In every plan</span><h3 data-i18n="f3h">Bengali date</h3><p data-i18n="f3p">The Bengali date sits beside the English one, as on a card. Lagna time comes with Classic and Royal.</p></div>
+        <div class="feat tilt rv" style="--i:0"><div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="5"/><path d="m10 16 4 4 8-9"/></svg></div><span class="tg tg-s" data-i18n="tg.s">From Starter</span><h3 data-i18n="f4h">One-tap RSVP</h3><p data-i18n="f4p">Guests say yes or no in one tap, and the answer comes to your email.</p></div>
+        <div class="feat tilt rv" style="--i:1"><div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="10"/><path d="M16 11v6l4 3M13 4h6"/></svg></div><span class="tg tg-s" data-i18n="tg.s">From Starter</span><h3 data-i18n="f5h">Countdown and calendar</h3><p data-i18n="f5p">Guests see the days left and add the date to their phone calendar.</p></div>
+        <div class="feat tilt rv" style="--i:2"><div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="3"/><circle cx="11" cy="13" r="2.4"/><path d="m5 23 8-7 5 4 4-3 5 5"/></svg></div><span class="tg tg-c" data-i18n="tg.c">From Classic</span><h3 data-i18n="f6h">Your photos on the site</h3><p data-i18n="f6p">Your own pictures inside the invitation, not only names and dates.</p></div>
+        <div class="feat tilt rv" style="--i:0"><div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 19a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-1 1M19 13a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l1-1"/></svg></div><span class="tg tg-c" data-i18n="tg.c">From Classic</span><h3 data-i18n="f7h">Separate links for each side</h3><p data-i18n="f7p">The bride's guests get the Biye link, the groom's guests get Bou Bhat. Same site, different events.</p></div>
+        <div class="feat tilt rv" style="--i:1"><div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="6" width="8" height="8" rx="1"/><rect x="18" y="6" width="8" height="8" rx="1"/><rect x="6" y="18" width="8" height="8" rx="1"/><path d="M18 18h3v3h-3zM23 23h3v3h-3zM18 24v2M24 18h2"/></svg></div><span class="tg tg-c" data-i18n="tg.c">From Classic</span><h3 data-i18n="f8h">QR for printed cards</h3><p data-i18n="f8p">Still printing cards for the elders? We add a code that opens the site. On Starter it is ₹299 extra.</p></div>
+        <div class="feat tilt rv" style="--i:2"><div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 4h18v24l-3-2-3 2-3-2-3 2-3-2-3 2zM11 11h10M11 16h10M11 21h6"/></svg></div><span class="tg tg-r" data-i18n="tg.r">Royal</span><h3 data-i18n="f9h">Guest list for the caterer</h3><p data-i18n="f9p">A clean list of who is coming to which event, ready to hand over.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="share" id="share">
+    <div class="wrap two">
+      <div class="rv">
+        <p class="eyebrow" data-i18n="sh.eyebrow">In every plan</p>
+        <h2 data-i18n="sh.h2">One link in the family group, and everyone is invited.</h2>
+        <p class="lead" data-i18n="sh.p">Send it on WhatsApp like any message. Your names and a picture show before anyone taps. It opens on any phone, with no app and no login.</p>
+      </div>
+      <div class="chat rv" style="--i:1" aria-hidden="true">
+        <p class="day" data-i18n="sh.day">Family group</p>
+        <div class="bub out"><div class="card"><img src="thumb-traditional.webp" alt="" width="600" height="750" loading="lazy"><div><b data-i18n="sh.t">Debolina &amp; Ritam's Wedding</b><small>nimontron.shop</small></div></div><span data-i18n="sh.m1">We're getting married! Please come 🙏</span></div>
+        <div class="bub in"><span data-i18n="sh.m2">Opened it! So beautiful. We'll be there ❤️</span></div>
       </div>
     </div>
   </section>
@@ -458,7 +521,7 @@ html[lang="bn"] body { line-height: 1.7; }
       <div class="sec-head rv">
         <p class="eyebrow" data-i18n="demos.eyebrow">Live demos</p>
         <h2 data-i18n="demos.h2">Open one on your phone. Try the language switch and the RSVP.</h2>
-        <p data-i18n="demos.p">Eight styles, from classic red-and-gold to a newspaper front page. Swipe through them. Yours gets your names, dates, venues and colours.</p>
+        <p data-i18n="demos.p">Eight styles, from classic red and gold to a newspaper front page. Yours gets your names, dates and venues. The samples show features from different plans; the table below says what each plan includes.</p>
       </div>
     </div>
     <div class="flow">
@@ -500,6 +563,23 @@ html[lang="bn"] body { line-height: 1.7; }
     </div>
   </section>
 
+  <section id="names" class="names-sec">
+    <div class="wrap">
+      <form class="try rv" action="basic.html" method="get" target="_blank">
+        <div>
+          <p class="eyebrow" data-i18n="nm.eyebrow">Try it now</p>
+          <h2 data-i18n="nm.h2">See your names on an invitation.</h2>
+          <p class="lead" data-i18n="nm.p">Type both names and open the Basic sample. The date and venue in it are examples. We don't save what you type.</p>
+        </div>
+        <div class="fields">
+          <label for="nm-a" data-i18n="nm.a">Bride's name</label><input id="nm-a" name="a" maxlength="24" autocomplete="off" required placeholder="Debolina">
+          <label for="nm-b" data-i18n="nm.b">Groom's name</label><input id="nm-b" name="b" maxlength="24" autocomplete="off" required placeholder="Ritam">
+          <button class="btn btn-wa" type="submit"><span data-i18n="nm.btn">Show my invitation</span></button>
+        </div>
+      </form>
+    </div>
+  </section>
+
   <section class="real dark" id="real">
     <canvas class="petals" data-count="14" aria-hidden="true"></canvas>
     <div class="wrap">
@@ -514,7 +594,7 @@ html[lang="bn"] body { line-height: 1.7; }
           <li data-i18n="real.c2">Their own web address</li>
           <li data-i18n="real.c3">RSVP for every event</li>
         </ul>
-        <a class="btn btn-gold js-wa" href="#" data-msg="preview" target="_blank" rel="noopener" data-i18n="real.cta">Want one like this? Get your free preview</a>
+        <a class="btn btn-gold js-wa" href="#" data-msg="royal" target="_blank" rel="noopener" data-i18n="real.cta">Want one like this? Ask us</a>
       </div>
       <div class="peek-stage rv" style="--i:2;position:relative">
         <p class="tag-route" data-i18n="real.route">Auckland ✈ Kolkata</p>
@@ -534,13 +614,13 @@ html[lang="bn"] body { line-height: 1.7; }
     <div class="wrap">
       <div class="sec-head rv">
         <p class="eyebrow" data-i18n="steps.eyebrow">How it works</p>
-        <h2 data-i18n="steps.h2">From one message to a live invitation in two days.</h2>
+        <h2 data-i18n="steps.h2">From one message to a live invitation, usually in two days.</h2>
       </div>
       <ol class="steps">
-        <li class="rv" style="--i:0"><h3 data-i18n="s1h">Message us</h3><p data-i18n="s1p">Send your names, event dates and venues by Instagram DM.</p></li>
-        <li class="rv" style="--i:1"><h3 data-i18n="s2h">See your preview</h3><p data-i18n="s2p">Your own site with your names, within a few hours. Free, live for 48 hours.</p></li>
-        <li class="rv" style="--i:2"><h3 data-i18n="s3h">Book with 50%</h3><p data-i18n="s3p">Pay half online (UPI, card or net banking) to lock it in. Send photos and family names.</p></li>
-        <li class="rv" style="--i:3"><h3 data-i18n="s4h">Share the link</h3><p data-i18n="s4p">Usually live within 48 hours. One revision round included. Pay the rest on delivery.</p></li>
+        <li class="rv" style="--i:0"><h3 data-i18n="s1h">Pick a template</h3><p data-i18n="s1p">Open the samples, try your names, and choose the plan that fits.</p></li>
+        <li class="rv" style="--i:1"><h3 data-i18n="s2h">Book it</h3><p data-i18n="s2p">Basic is ₹499, paid once. For bigger plans, pay half now and half on delivery. UPI, card or net banking.</p></li>
+        <li class="rv" style="--i:2"><h3 data-i18n="s3h">Send your details</h3><p data-i18n="s3p">Names, date, time and venue, by Instagram DM or the form below.</p></li>
+        <li class="rv" style="--i:3"><h3 data-i18n="s4h">Share the link</h3><p data-i18n="s4p">Usually live within 48 hours. We fix your corrections, then you send it to everyone.</p></li>
       </ol>
     </div>
   </section>
@@ -549,79 +629,119 @@ html[lang="bn"] body { line-height: 1.7; }
     <div class="wrap">
       <div class="sec-head rv">
         <p class="eyebrow" data-i18n="pk.eyebrow">Packages</p>
-        <h2 data-i18n="pk.h2">Four fixed prices. No surprises.</h2>
-        <p data-i18n="pk.p">Every site works on any phone. Mini and Starter stay live until one month after your event, Classic until three months after, Royal for a year.</p>
+        <h2 data-i18n="pk.h2">Start at ₹499. Add more only if you need it.</h2>
+        <p data-i18n="pk.p">Basic, Starter and Classic stay live until three months after your last event. Royal stays live for a year.</p>
       </div>
       <div class="plans">
-        <div class="plan tilt rv" style="--i:0">
-          <div><h3 data-i18n="mn.h">Mini</h3><p class="for" data-i18n="mn.for">One small event</p></div>
-          <div class="price"><b data-i18n="price.mini">₹699</b></div>
+        <div class="plan tilt rv" id="plan-basic" style="--i:0">
+          <div><span class="soon now" data-i18n="pk.now">Available now</span><h3 data-i18n="bs.h">Basic</h3><p class="for" data-i18n="bs.for">One event, the essentials</p></div>
+          <div class="price"><b data-i18n="price.basic">₹499</b></div>
           <ul>
-            <li data-i18n="mn.1">One event (Annaprashan, birthday, Griha Probesh, anniversary)</li>
-            <li data-i18n="mn.2">Bengali and English</li>
-            <li data-i18n="mn.3">Venue map</li>
-            <li data-i18n="mn.4">RSVP</li>
-            <li data-i18n="mn.5">1 revision round</li>
-            <li data-i18n="mn.6">Live until 1 month after the event</li>
+            <li data-i18n="bs.1">One event</li>
+            <li data-i18n="bs.2">Traditional, Modern Minimal or Aiburobhat template</li>
+            <li data-i18n="bs.3">Names, time, English and Bengali date</li>
+            <li data-i18n="bs.4">Venue on Google Maps</li>
+            <li data-i18n="bs.5">Bengali and English</li>
+            <li data-i18n="bs.6">One link for WhatsApp</li>
+            <li data-i18n="bs.7">1 correction round</li>
           </ul>
-          <a class="btn btn-wa js-wa" href="#" data-msg="mini" target="_blank" rel="noopener" data-i18n="mn.btn">Choose Mini</a>
+          <a class="btn btn-wa js-wa" href="#" data-msg="basic" target="_blank" rel="noopener" data-i18n="bs.btn">Choose Basic</a>
+          <p class="for"><a href="basic.html" data-i18n="bs.demo">See a Basic sample →</a></p>
         </div>
-        <div class="plan tilt rv" style="--i:0">
-          <div><h3 data-i18n="st.h">Starter</h3><p class="for" data-i18n="st.for">One or two events, simple and quick</p></div>
-          <div class="price"><b data-i18n="price.starter">₹1,499</b></div>
+        <div class="plan tilt rv" id="plan-starter" style="--i:1">
+          <div><span class="soon" data-i18n="pk.soon">Opening soon</span><h3 data-i18n="st.h">Starter</h3><p class="for" data-i18n="st.for">Two events, with replies</p></div>
+          <div class="price"><b data-i18n="price.starter">₹999</b></div>
           <ul>
-            <li data-i18n="st.1">Up to 2 events</li>
-            <li data-i18n="st.2">Bengali and English</li>
-            <li data-i18n="st.3">Venue map with landmarks</li>
-            <li data-i18n="st.4">RSVP with email alerts</li>
-            <li data-i18n="st.5">1 revision round</li>
-            <li data-i18n="st.6">Live until 1 month after the event</li>
+            <li data-i18n="st.1">Everything in Basic</li>
+            <li data-i18n="st.2">Up to 2 events, any template</li>
+            <li data-i18n="st.3">One-tap RSVP to your email</li>
+            <li data-i18n="st.4">Countdown and calendar button</li>
+            <li data-i18n="st.5">Drawn map with nearby landmarks</li>
+            <li data-i18n="st.6">1 correction round</li>
           </ul>
-          <a class="btn btn-wa js-wa" href="#" data-msg="starter" target="_blank" rel="noopener" data-i18n="st.btn">Choose Starter</a>
+          <a class="btn btn-wa js-wa" href="#" data-msg="starter" target="_blank" rel="noopener" data-i18n="st.btn">Ask about Starter</a>
         </div>
-        <div class="plan star tilt rv" style="--i:1">
-          <span class="ribbon" data-i18n="cl.ribbon">Founding offer</span>
-          <div><h3 data-i18n="cl.h">Classic</h3><p class="for" data-i18n="cl.for">The full Bengali wedding</p></div>
-          <div class="price"><b data-i18n="price.classic">₹1,999</b><s data-i18n="price.classicOld">₹3,499</s><small data-i18n="cl.small">For the first 10 couples</small></div>
+        <div class="plan tilt rv" id="plan-classic" style="--i:2">
+          <div><span class="soon" data-i18n="pk.soon">Opening soon</span><h3 data-i18n="cl.h">Classic</h3><p class="for" data-i18n="cl.for">The full Bengali wedding</p></div>
+          <div class="price"><b data-i18n="price.classic">₹1,999</b></div>
           <ul>
-            <li data-i18n="cl.1">Up to 5 events, Aiburobhat to Reception</li>
-            <li data-i18n="cl.2">Separate links for bride's and groom's side</li>
-            <li data-i18n="cl.3">Bengali dates and lagna times</li>
-            <li data-i18n="cl.4">RSVP per event with head counts</li>
-            <li data-i18n="cl.5">Photo gallery and countdown</li>
+            <li data-i18n="cl.1">Everything in Starter</li>
+            <li data-i18n="cl.2">Up to 5 events, with RSVP head counts for each</li>
+            <li data-i18n="cl.3">Your photos on the site</li>
+            <li data-i18n="cl.4">Separate links for the bride's and groom's guests</li>
+            <li data-i18n="cl.5">Lagna time</li>
             <li data-i18n="cl.6">QR code for printed cards</li>
-            <li data-i18n="cl.7">2 revision rounds</li>
-            <li data-i18n="cl.8">Live until 3 months after the last event</li>
+            <li data-i18n="cl.7">Photo mosaic after the wedding</li>
+            <li data-i18n="cl.8">2 correction rounds</li>
           </ul>
-          <a class="btn btn-wa js-wa" href="#" data-msg="classic" target="_blank" rel="noopener" data-i18n="cl.btn">Book Classic</a>
+          <a class="btn btn-wa js-wa" href="#" data-msg="classic" target="_blank" rel="noopener" data-i18n="cl.btn">Ask about Classic</a>
         </div>
-        <div class="plan tilt rv" style="--i:2">
-          <div><h3 data-i18n="ro.h">Royal</h3><p class="for" data-i18n="ro.for">Custom look, every detail</p></div>
+        <div class="plan tilt rv" id="plan-royal" style="--i:2">
+          <div><span class="soon" data-i18n="pk.soon">Opening soon</span><h3 data-i18n="ro.h">Royal</h3><p class="for" data-i18n="ro.for">Designed only for you</p></div>
           <div class="price"><b data-i18n="price.royal">₹7,999</b></div>
           <ul>
             <li data-i18n="ro.1">Everything in Classic</li>
             <li data-i18n="ro.2">Custom colours and monogram</li>
             <li data-i18n="ro.3">Unlimited events and guest links</li>
-            <li data-i18n="ro.4">Guest list export for caterers</li>
+            <li data-i18n="ro.4">Guest list for the caterer</li>
             <li data-i18n="ro.5">Your own web address for a year</li>
             <li data-i18n="ro.6">24-hour priority delivery</li>
+            <li data-i18n="ro.7">Live for one year</li>
           </ul>
-          <a class="btn btn-wa js-wa" href="#" data-msg="royal" target="_blank" rel="noopener" data-i18n="ro.btn">Choose Royal</a>
+          <a class="btn btn-wa js-wa" href="#" data-msg="royal" target="_blank" rel="noopener" data-i18n="ro.btn">Ask about Royal</a>
         </div>
       </div>
-      <p class="plans-note rv" data-i18n="pk.addons">Add-ons: printable card design (PDF) ₹499 · QR insert for your printed card ₹299 · your own web address at cost plus ₹500 setup.</p>
+      <p class="plans-note rv" data-i18n="pk.addons">Add-ons on Starter: photo mosaic ₹499 · QR code for printed cards ₹299. With any plan: printable card design (PDF) ₹499.</p>
+      <div class="cmp rv" id="compare">
+        <h3 data-i18n="cmp.h">What each plan includes</h3>
+        <div class="cmp-x" tabindex="0" role="region" aria-label="Plan comparison"><table><thead><tr><td></td><th scope="col" data-i18n="bs.h">Basic</th><th scope="col" data-i18n="st.h">Starter</th><th scope="col" data-i18n="cl.h">Classic</th><th scope="col" data-i18n="ro.h">Royal</th></tr></thead><tbody>
+<tr><th scope="row" data-i18n="cr.0">Events</th><td data-i18n="cv.0">1</td><td data-i18n="cv.1">2</td><td data-i18n="cv.2">5</td><td data-i18n="cv.3">Unlimited</td></tr>
+<tr><th scope="row" data-i18n="cr.1">Templates</th><td data-i18n="cv.4">3</td><td data-i18n="cv.5">All</td><td data-i18n="cv.5">All</td><td data-i18n="cv.6">Custom</td></tr>
+<tr><th scope="row" data-i18n="cr.2">Bengali and English</th><td class="y"><span aria-label="Yes">✓</span></td><td class="y"><span aria-label="Yes">✓</span></td><td class="y"><span aria-label="Yes">✓</span></td><td class="y"><span aria-label="Yes">✓</span></td></tr>
+<tr><th scope="row" data-i18n="cr.3">Google Map</th><td class="y"><span aria-label="Yes">✓</span></td><td class="y"><span aria-label="Yes">✓</span></td><td class="y"><span aria-label="Yes">✓</span></td><td class="y"><span aria-label="Yes">✓</span></td></tr>
+<tr><th scope="row" data-i18n="cr.4">Bengali date</th><td class="y"><span aria-label="Yes">✓</span></td><td class="y"><span aria-label="Yes">✓</span></td><td class="y"><span aria-label="Yes">✓</span></td><td class="y"><span aria-label="Yes">✓</span></td></tr>
+<tr><th scope="row" data-i18n="cr.5">WhatsApp link</th><td class="y"><span aria-label="Yes">✓</span></td><td class="y"><span aria-label="Yes">✓</span></td><td class="y"><span aria-label="Yes">✓</span></td><td class="y"><span aria-label="Yes">✓</span></td></tr>
+<tr><th scope="row" data-i18n="cr.6">RSVP</th><td class="n"><span aria-label="No">–</span></td><td class="y"><span aria-label="Yes">✓</span></td><td data-i18n="cv.7">Per event</td><td data-i18n="cv.7">Per event</td></tr>
+<tr><th scope="row" data-i18n="cr.7">Countdown and calendar</th><td class="n"><span aria-label="No">–</span></td><td class="y"><span aria-label="Yes">✓</span></td><td class="y"><span aria-label="Yes">✓</span></td><td class="y"><span aria-label="Yes">✓</span></td></tr>
+<tr><th scope="row" data-i18n="cr.8">Drawn landmark map</th><td class="n"><span aria-label="No">–</span></td><td class="y"><span aria-label="Yes">✓</span></td><td class="y"><span aria-label="Yes">✓</span></td><td class="y"><span aria-label="Yes">✓</span></td></tr>
+<tr><th scope="row" data-i18n="cr.9">Your photos</th><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td><td class="y"><span aria-label="Yes">✓</span></td><td class="y"><span aria-label="Yes">✓</span></td></tr>
+<tr><th scope="row" data-i18n="cr.10">Separate family links</th><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td><td class="y"><span aria-label="Yes">✓</span></td><td class="y"><span aria-label="Yes">✓</span></td></tr>
+<tr><th scope="row" data-i18n="cr.11">Lagna time</th><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td><td class="y"><span aria-label="Yes">✓</span></td><td class="y"><span aria-label="Yes">✓</span></td></tr>
+<tr><th scope="row" data-i18n="cr.12">QR code</th><td class="n"><span aria-label="No">–</span></td><td data-i18n="cv.8">+₹299</td><td class="y"><span aria-label="Yes">✓</span></td><td class="y"><span aria-label="Yes">✓</span></td></tr>
+<tr><th scope="row" data-i18n="cr.13">Photo mosaic</th><td class="n"><span aria-label="No">–</span></td><td data-i18n="cv.9">+₹499</td><td class="y"><span aria-label="Yes">✓</span></td><td class="y"><span aria-label="Yes">✓</span></td></tr>
+<tr><th scope="row" data-i18n="cr.14">Caterer guest list</th><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td><td class="y"><span aria-label="Yes">✓</span></td></tr>
+<tr><th scope="row" data-i18n="cr.15">Own web address</th><td class="n"><span aria-label="No">–</span></td><td data-i18n="cv.10">Extra</td><td data-i18n="cv.10">Extra</td><td data-i18n="cv.11">1 year</td></tr>
+<tr><th scope="row" data-i18n="cr.16">Corrections</th><td data-i18n="cv.0">1</td><td data-i18n="cv.0">1</td><td data-i18n="cv.1">2</td><td data-i18n="cv.12">As agreed</td></tr>
+<tr><th scope="row" data-i18n="cr.17">Stays live</th><td data-i18n="cv.13">3 months*</td><td data-i18n="cv.13">3 months*</td><td data-i18n="cv.13">3 months*</td><td data-i18n="cv.11">1 year</td></tr>
+</tbody></table></div>
+        <p class="plans-note" data-i18n="cmp.n">* After your last event. Your own web address is charged at cost plus ₹500 for setup.</p>
+      </div>
       <div class="addon rv" id="domain">
         <div>
           <h3 data-i18n="dom.h">Add-on: your own web address</h3>
-          <p data-i18n="dom.p">Want your names in the link, like <code>ritam-debolina.in</code> or <code>tiyasha-aritra.online</code>? We register it and connect your invite. The price depends on the name and the ending (.in, .online, .com and others), so we quote it in chat. Included with Royal for a year.</p>
+          <p data-i18n="dom.p">Want your names in the link, like <code>ritam-debolina.in</code> or <code>tiyasha-aritra.online</code>? We register it and connect your invite. The price depends on the name and the ending (.in, .online, .com and others), so we quote it in chat. Available from Starter, and included with Royal for a year.</p>
           <a class="btn js-wa" href="#" data-msg="domain" target="_blank" rel="noopener" data-i18n="dom.btn">Ask for a domain price</a>
         </div>
         <div class="browser" aria-hidden="true">
           <div class="bar"><i></i><i></i><i></i><div class="url"><span class="lockic">🔒</span><span id="typed">ritam-debolina.in</span><span class="caret"></span></div></div>
-          <div class="pg"><div class="sb">শুভ বিবাহ</div><div class="nm" id="typedNames">ঋতম ও দেবলীনা</div><div class="dt" data-i18n="dom.dt">Sunday, 6 December · Kolkata</div></div>
+          <div class="pg"><div class="sb">শুভ বিবাহ</div><div class="nm" id="typedNames">ঋতম ও দেবলীনা</div><div class="dt" data-i18n="dom.dt">Sunday, 14 February · Kolkata</div></div>
         </div>
       </div>
       <p class="plans-note" data-i18n="pk.note">Founding couples keep a small “Made with 💌 by Nimontron” line at the bottom of their site.</p>
+    </div>
+  </section>
+
+  <section class="dark mos" id="mosaic">
+    <div class="wrap two">
+      <a class="mos-pic rv" href="mosaic/" target="_blank" rel="noopener"><img src="mosaic/view.webp" width="760" height="665" loading="lazy" alt="Cartoon portrait of a couple made from thousands of small photos"></a>
+      <div class="rv" style="--i:1">
+        <p class="eyebrow" data-i18n="mo.eyebrow">After the wedding</p>
+        <h2 data-i18n="mo.h2">Your wedding photos become one portrait of you two.</h2>
+        <p class="lead" data-i18n="mo.p">From far away it is your picture. Zoom in, and it is hundreds of moments from your day. Included with Classic and Royal, or ₹499 extra on Starter.</p>
+        <p class="need" data-i18n="mo.need">You need at least 150 photos from your event to make a mosaic like this.</p>
+        <div class="cta-row"><a class="btn btn-gold" href="mosaic/" target="_blank" rel="noopener" data-i18n="mo.btn">Open the sample and zoom in</a></div>
+        <p class="fine" data-i18n="mo.d">For reference only. This sample is a cartoon made with stock photos. We make yours after the event, from your own photos, so it will look different.</p>
+      </div>
     </div>
   </section>
 
@@ -633,11 +753,11 @@ html[lang="bn"] body { line-height: 1.7; }
       </div>
       <div class="faq">
         <details open><summary data-i18n="q1">Can elders use it?</summary><p data-i18n="a1">Yes. It opens from WhatsApp like any link, the text is large, and Bengali is one tap away. No app, no login.</p></details>
-        <details><summary data-i18n="q2">Can we still print cards?</summary><p data-i18n="a2">Yes. Classic and Royal include a QR code you can put on your printed card so guests open the site from it.</p></details>
-        <details><summary data-i18n="q3">How long does it stay live?</summary><p data-i18n="a3">Mini and Starter stay live until one month after your event, Classic until three months after your last event, and Royal for one year with your own web address. An invitation is for the days before the event, so we keep it short and simple.</p></details>
+        <details><summary data-i18n="q2">Can we still print cards?</summary><p data-i18n="a2">Yes. Classic and Royal include a QR code for your printed card, and Starter can add one for ₹299. We can also design a printable card (PDF) for ₹499.</p></details>
+        <details><summary data-i18n="q3">How long does it stay live?</summary><p data-i18n="a3">Basic, Starter and Classic stay live until three months after your last event. Royal stays live for one year, on your own web address.</p></details>
         <details><summary data-i18n="q4">Can we have our own domain name?</summary><p data-i18n="a4">Yes. Tell us the name you want and we'll check what's available and quote the price. It may be .in or .online rather than .com.</p></details>
-        <details><summary data-i18n="q5">What do you need from us?</summary><p data-i18n="a5">Names, event dates and times, venues, and the family names to print. Photos are optional.</p></details>
-        <details><summary data-i18n="q6">Who sees the RSVP replies?</summary><p data-i18n="a6">Only you. Replies go to your email. We delete RSVP data 90 days after the event.</p></details>
+        <details><summary data-i18n="q5">What do you need from us?</summary><p data-i18n="a5">Names, event date and time, and the venue. For Classic and Royal, your photos too.</p></details>
+        <details><summary data-i18n="q6">Do guests reply on the site?</summary><p data-i18n="a6">From the Starter plan, yes. Replies come to your email, and we delete them from our side 90 days after the event. Basic has no reply form, so guests simply reply to your message.</p></details>
         <details><summary data-i18n="q7">Can you do other ceremonies?</summary><p data-i18n="a7">Yes: Annaprashan, Griha Probesh, birthdays and anniversaries. Message us with the date.</p></details>
       </div>
     </div>
@@ -649,10 +769,10 @@ html[lang="bn"] body { line-height: 1.7; }
       <div class="rv">
         <div class="seal-big" aria-hidden="true"><div>ন</div></div>
         <h2 data-i18n="close.h2">Wedding this season? Your invite can be live in 48 hours.</h2>
-        <p class="sub" data-i18n="close.sub">Marrying in Magh or Falgun (January to March)? Book in December and send on time.</p>
+        <p class="sub" data-i18n="close.sub">Marrying in Magh or Falgun? Book now and send it on time.</p>
         <div class="cta-row">
-          <a class="btn btn-gold js-wa" href="#" data-msg="preview" target="_blank" rel="noopener" data-i18n="close.cta">Get my free preview</a>
-          <a class="btn btn-ghost js-pay" href="#" target="_blank" rel="noopener" data-i18n="close.pay">Book with 50% deposit</a>
+          <a class="btn btn-gold" href="#names" data-i18n="close.cta">See your names on it</a>
+          <a class="btn btn-ghost js-pay" href="#" target="_blank" rel="noopener" data-i18n="close.pay">Book Basic for ₹499</a>
         </div>
       </div>
       <div class="pay rv" style="--i:2">
@@ -660,7 +780,7 @@ html[lang="bn"] body { line-height: 1.7; }
         <p class="js-book"></p>
         <div class="upi js-upi-row" hidden><code class="js-upi"></code><button type="button" id="copy-upi"></button></div>
         <p class="js-contact"></p>
-        <p data-i18n="pay.terms">50% advance to start and the balance on delivery, or pay in full up front. The advance is not refundable once work has started. We usually deliver within 48 hours of receiving all your details; that is our usual time, not a guarantee. Mini and Starter sites stay live until one month after the event, Classic until three months after the last event, Royal for one year. RSVP data is deleted 90 days after the event.</p>
+        <p data-i18n="pay.terms">Basic is paid in full. For other plans, pay 50% to start and the rest on delivery, or all of it up front. Anyone with the link can view your invitation. Work starts as soon as you pay, so if you cancel you get half of what you paid back. If we cannot deliver, you get all of it back. We usually deliver within 48 hours of receiving all your details; that is our usual time, not a guarantee. Basic, Starter and Classic stay live until three months after the last event, Royal for one year.</p>
       </div>
     </div>
   </section>
@@ -670,7 +790,7 @@ html[lang="bn"] body { line-height: 1.7; }
   <div class="wrap">
     <span><a class="made" href="#top">Made with 💌 by Nimontron</a> · <span data-i18n="foot.city">Kolkata</span></span>
     <span data-i18n="foot.r">Invitation websites for Bengali weddings and ceremonies</span>
-    <span><a href="free-invitation-maker.html?ref=footer">Free invite maker</a> · <a href="checklist.html">Free checklist</a> · <a href="bengali-wedding-invitation-wording.html">Invitation wording</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refunds</a></span>
+    <span><a href="checklist.html">Free checklist</a> · <a href="bengali-wedding-invitation-wording.html">Invitation wording</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refunds</a></span>
   </div>
 </footer>
 
@@ -690,7 +810,7 @@ var SITE = {
 
 /* Bengali text. English lives in the HTML above; each data-i18n key here replaces it when বাংলা is chosen. */
 var BN = {
-  "nav.free": "ফ্রি নিমন্ত্রণ-লিংক", "nav.check": "বিনামূল্যে চেকলিস্ট", "nav.demos": "নমুনা", "nav.pack": "প্যাকেজ", "nav.faq": "প্রশ্নোত্তর", "nav.msg": "মেসেজ করুন",
+  "nav.check": "বিনামূল্যে চেকলিস্ট", "nav.demos": "নমুনা", "nav.pack": "প্যাকেজ", "nav.faq": "প্রশ্নোত্তর", "nav.msg": "মেসেজ করুন",
   "hero.eyebrow": "বাঙালির নিমন্ত্রণ, এবার ওয়েবসাইটে",
   "hero.h1": "বিয়ের নিমন্ত্রণপত্র, এবার সুন্দর একটা ওয়েবসাইটে। <em>বাংলা আর ইংরেজি, দুই ভাষাতেই।</em>",
   "hero.lede": "অতিথিরা এক ট্যাপে জানিয়ে দেবেন আসছেন কি না, ম্যাপে খুঁজে নেবেন বিয়েবাড়ি, দেখে নেবেন আইবুড়োভাত থেকে বৌভাত পর্যন্ত সব অনুষ্ঠান। সাধারণত ৪৮ ঘণ্টায় তৈরি, হোয়াটসঅ্যাপে পাঠান যেকোনো লিংকের মতো।",
@@ -699,7 +819,6 @@ var BN = {
   "hero.fine": "আপনাদের নাম আর বিয়ের তারিখ পাঠান<span class=\"js-via\"></span>। কয়েক ঘণ্টার মধ্যে পৌঁছে যাবে আপনাদের নিজস্ব নমুনা, থাকবে ৪৮ ঘণ্টা।",
   "offer.b": "প্রথম ১০ জোড়ার জন্য: ক্লাসিক মাত্র ₹১,৯৯৯",
   "offer.s": "প্রথম ১০ দম্পতির জন্য বিশেষ মূল্য · বুক করতে ৫০%",
-  "hero.free": "নতুন: ৬০ সেকেন্ডে বিনামূল্যে নিমন্ত্রণ-লিংক বানান →",
   "hero.check": "বিনামূল্যে বিয়ের চেকলিস্ট: কখন কী কিনবেন, কী বুক করবেন →",
   "tag.a": "মাসি জানালেন: ৪ জন আসছেন",
   "strip": "যে অনুষ্ঠানের জন্য",
@@ -730,15 +849,15 @@ var BN = {
   "s2h": "নমুনা দেখুন", "s2p": "কয়েক ঘণ্টার মধ্যে আপনাদের নামে সাইট। বিনামূল্যে, থাকবে ৪৮ ঘণ্টা।",
   "s3h": "৫০% দিয়ে বুক করুন", "s3p": "অনলাইনে (ইউপিআই, কার্ড বা নেট ব্যাংকিং) অর্ধেক টাকা দিয়ে পাকা করুন। ছবি আর পরিবারের নাম পাঠান।",
   "s4h": "লিংক পাঠান", "s4p": "সাধারণত ৪৮ ঘণ্টায় লাইভ। একবার সংশোধন ফ্রি। বাকি টাকা ডেলিভারির সময়।",
-  "pk.eyebrow": "প্যাকেজ", "pk.h2": "চারটে নির্দিষ্ট দাম। কোনো লুকোনো খরচ নেই।", "pk.p": "প্রতিটি সাইট যেকোনো ফোনে চলে। মিনি আর স্টার্টার অনুষ্ঠানের পর ১ মাস, ক্লাসিক শেষ অনুষ্ঠানের পর ৩ মাস, আর রয়্যাল এক বছর লাইভ থাকে।",
+  "pk.eyebrow": "প্যাকেজ", "pk.h2": "চারটে নির্দিষ্ট দাম। কোনো লুকোনো খরচ নেই।", "pk.p": "প্রতিটি সাইট যেকোনো ফোনে চলে। বেসিক আর স্টার্টার অনুষ্ঠানের পর ১ মাস, ক্লাসিক শেষ অনুষ্ঠানের পর ৩ মাস, আর রয়্যাল এক বছর লাইভ থাকে।",
   "pk.addons": "অ্যাড-অন: ছাপার উপযোগী কার্ড ডিজাইন (PDF) ₹৪৯৯ · ছাপানো কার্ডের জন্য কিউআর ইনসার্ট ₹২৯৯ · নিজের ওয়েব ঠিকানা খরচ আর ₹৫০০ সেটআপ।",
   "price.starter": "₹১,৪৯৯", "price.classic": "₹১,৯৯৯", "price.classicOld": "₹৩,৪৯৯", "price.royal": "₹৭,৯৯৯",
   "st.h": "স্টার্টার", "st.for": "এক বা দুটি অনুষ্ঠান, সহজ আর তাড়াতাড়ি",
   "st.1": "২টি পর্যন্ত অনুষ্ঠান", "st.2": "বাংলা আর ইংরেজি", "st.3": "ল্যান্ডমার্ক সহ ভেন্যুর ম্যাপ", "st.4": "ইমেল অ্যালার্ট সহ আরএসভিপি", "st.5": "১ বার সংশোধন", "st.6": "অনুষ্ঠানের পর ১ মাস পর্যন্ত লাইভ",
   "st.btn": "স্টার্টার নিন",
-  "mn.h": "মিনি", "mn.for": "একটি ছোট অনুষ্ঠান", "price.mini": "₹৬৯৯",
-  "mn.1": "একটি অনুষ্ঠান (অন্নপ্রাশন, জন্মদিন, গৃহপ্রবেশ, বার্ষিকী)", "mn.2": "বাংলা আর ইংরেজি", "mn.3": "ভেন্যুর ম্যাপ", "mn.4": "আরএসভিপি", "mn.5": "১ বার সংশোধন", "mn.6": "অনুষ্ঠানের পর ১ মাস পর্যন্ত লাইভ",
-  "mn.btn": "মিনি নিন",
+  "bs.h": "বেসিক", "bs.for": "একটি অনুষ্ঠান, যা দরকার", "price.basic": "₹৪৯৯",
+  "bs.1": "একটি অনুষ্ঠান, একটি তৈরি টেমপ্লেট",
+  "bs.btn": "বেসিক নিন", "bs.demo": "বেসিক নমুনা দেখুন →",
   "cl.ribbon": "শুরুর অফার", "cl.h": "ক্লাসিক", "cl.for": "পুরো বাঙালি বিয়ে", "cl.small": "প্রথম ১০ জোড়ার জন্য",
   "cl.1": "আইবুড়োভাত থেকে রিসেপশন, ৫টি পর্যন্ত অনুষ্ঠান", "cl.2": "কনে আর বরের বাড়ির আলাদা লিংক", "cl.3": "বাংলা তারিখ আর লগ্নের সময়",
   "cl.4": "প্রতিটি অনুষ্ঠানের আলাদা আরএসভিপি ও অতিথি সংখ্যা", "cl.5": "ছবির গ্যালারি আর কাউন্টডাউন", "cl.6": "ছাপানো কার্ডের জন্য কিউআর কোড", "cl.7": "২ বার সংশোধন", "cl.8": "শেষ অনুষ্ঠানের পর ৩ মাস পর্যন্ত লাইভ",
@@ -748,13 +867,13 @@ var BN = {
   "ro.5": "এক বছরের জন্য নিজস্ব ওয়েব ঠিকানা", "ro.6": "২৪ ঘণ্টায় ডেলিভারি",
   "ro.btn": "রয়্যাল নিন",
   "dom.h": "অ্যাড-অন: নিজস্ব ওয়েব ঠিকানা",
-  "dom.p": "লিংকে নিজেদের নাম চান, যেমন <code>ritam-debolina.in</code> বা <code>tiyasha-aritra.online</code>? আমরা ডোমেন কিনে আপনাদের নিমন্ত্রণের সঙ্গে জুড়ে দেব। দাম নির্ভর করে নাম আর শেষাংশের (.in, .online, .com ইত্যাদি) উপর, তাই চ্যাটে জানিয়ে দিই। রয়্যাল প্যাকেজে এক বছরের জন্য অন্তর্ভুক্ত।",
+  "dom.p": "লিংকে নিজেদের নাম চান, যেমন <code>ritam-debolina.in</code> বা <code>tiyasha-aritra.online</code>? আমরা ডোমেন কিনে আপনাদের নিমন্ত্রণের সঙ্গে জুড়ে দেব। দাম নির্ভর করে নাম আর শেষাংশের (.in, .online, .com ইত্যাদি) উপর, তাই চ্যাটে জানিয়ে দিই। স্টার্টার থেকে নেওয়া যায়, রয়্যালে এক বছরের জন্য অন্তর্ভুক্ত।",
   "dom.btn": "ডোমেনের দাম জানুন",
   "pk.note": "শুরুর অফারের জোড়াদের সাইটের নিচে ছোট করে লেখা থাকে “Made with 💌 by Nimontron”।",
   "faq.eyebrow": "প্রশ্ন", "faq.h2": "পরিবারগুলো সাধারণত যা জানতে চায়।",
   "q1": "বাড়ির বড়রা ব্যবহার করতে পারবেন?", "a1": "হ্যাঁ। হোয়াটসঅ্যাপ থেকে যেকোনো লিংকের মতোই খোলে, লেখা বড়, আর এক ট্যাপেই বাংলা। কোনো অ্যাপ বা লগইন লাগে না।",
   "q2": "কার্ড ছাপানো যাবে তো?", "a2": "হ্যাঁ। ক্লাসিক আর রয়্যালে একটা কিউআর কোড থাকে, কার্ডে ছেপে দিলে অতিথিরা স্ক্যান করেই সাইট খুলতে পারবেন।",
-  "q3": "সাইট কতদিন থাকবে?", "a3": "মিনি আর স্টার্টার অনুষ্ঠানের পর ১ মাস, ক্লাসিক শেষ অনুষ্ঠানের পর ৩ মাস, আর রয়্যাল নিজস্ব ওয়েব ঠিকানা সহ এক বছর লাইভ থাকে। নিমন্ত্রণ তো অনুষ্ঠানের আগের দিনগুলোর জন্য, তাই সময়টা ছোট আর সহজ রাখা হয়েছে।",
+  "q3": "সাইট কতদিন থাকবে?", "a3": "বেসিক আর স্টার্টার অনুষ্ঠানের পর ১ মাস, ক্লাসিক শেষ অনুষ্ঠানের পর ৩ মাস, আর রয়্যাল নিজস্ব ওয়েব ঠিকানা সহ এক বছর লাইভ থাকে। নিমন্ত্রণ তো অনুষ্ঠানের আগের দিনগুলোর জন্য, তাই সময়টা ছোট আর সহজ রাখা হয়েছে।",
   "q4": "নিজেদের নামে ডোমেন পাওয়া যাবে?", "a4": "হ্যাঁ। কোন নাম চান জানান, আমরা দেখে নিয়ে দাম জানিয়ে দেব। .com না-ও হতে পারে, .in বা .online হতে পারে।",
   "q5": "আমাদের কী কী দিতে হবে?", "a5": "নাম, অনুষ্ঠানের তারিখ ও সময়, ভেন্যু, আর নিমন্ত্রণে যে পরিবারের নাম থাকবে। ছবি দিলে ভালো, না দিলেও চলবে।",
   "q6": "আরএসভিপি-র উত্তর কারা দেখতে পায়?", "a6": "শুধু আপনারা। উত্তর যায় আপনাদের ইমেলে। অনুষ্ঠানের ৯০ দিন পরে আমরা সেই তথ্য মুছে ফেলি।",
@@ -763,7 +882,7 @@ var BN = {
   "close.sub": "মাঘ-ফাল্গুনে বিয়ে? ডিসেম্বরে বুক করুন, সময়মতো পাঠান।",
   "close.cta": "বিনামূল্যে নমুনা চাই", "close.pay": "৫০% দিয়ে বুক করুন",
   "pay.h": "কীভাবে বুক করবেন",
-  "pay.terms": "শুরুতে ৫০% অগ্রিম আর ডেলিভারির সময় বাকিটা, অথবা শুরুতেই পুরোটা দিতে পারেন। কাজ শুরু হয়ে গেলে অগ্রিম ফেরত হয় না। সব তথ্য পাওয়ার পর সাধারণত ৪৮ ঘণ্টার মধ্যে ডেলিভারি দিই; এটাই আমাদের সাধারণ সময়, কোনো নিশ্চয়তা নয়। মিনি আর স্টার্টার অনুষ্ঠানের পর ১ মাস, ক্লাসিক শেষ অনুষ্ঠানের পর ৩ মাস, আর রয়্যাল এক বছর লাইভ থাকে। অনুষ্ঠানের ৯০ দিন পরে আরএসভিপি-র তথ্য মুছে ফেলা হয়।",
+  "pay.terms": "শুরুতে ৫০% অগ্রিম আর ডেলিভারির সময় বাকিটা, অথবা শুরুতেই পুরোটা দিতে পারেন। কাজ শুরু হয়ে গেলে অগ্রিম ফেরত হয় না। সব তথ্য পাওয়ার পর সাধারণত ৪৮ ঘণ্টার মধ্যে ডেলিভারি দিই; এটাই আমাদের সাধারণ সময়, কোনো নিশ্চয়তা নয়। বেসিক আর স্টার্টার অনুষ্ঠানের পর ১ মাস, ক্লাসিক শেষ অনুষ্ঠানের পর ৩ মাস, আর রয়্যাল এক বছর লাইভ থাকে। অনুষ্ঠানের ৯০ দিন পরে আরএসভিপি-র তথ্য মুছে ফেলা হয়।",
   "foot.city": "কলকাতা", "foot.r": "বাঙালি বিয়ে ও অনুষ্ঠানের নিমন্ত্রণ-ওয়েবসাইট"
 };
 Object.assign(BN, {
@@ -775,14 +894,164 @@ Object.assign(BN, {
   "tag.c": "📍 ম্যাপে বিয়েবাড়ি",
   "env.addr": "আপনাকে নিমন্ত্রণ<small>Nimontron</small>",
   "real.route": "অকল্যান্ড ✈ কলকাতা",
-  "dom.dt": "রবিবার, ৬ ডিসেম্বর · কলকাতা"
+  "dom.dt": "রবিবার, ১৪ ফেব্রুয়ারি · কলকাতা"
+});
+/* 30 Dec 2026 texts (these win over the table above) */
+Object.assign(BN, {
+ "hero.lede": "আপনাদের নাম, তারিখ আর গুগল ম্যাপে ভেন্যু, সব একটাই লিংকে। হোয়াটসঅ্যাপে পাঠিয়ে দিন। সাধারণত ৪৮ ঘণ্টায় তৈরি।",
+ "hero.cta": "আপনাদের নাম বসিয়ে দেখুন",
+ "hero.fine": "কিছু জানতে চান? মেসেজ করুন<span class=\"js-via\"></span>। সাধারণত কয়েক ঘণ্টার মধ্যে উত্তর দিই।",
+ "offer.b": "বেসিক প্ল্যান মাত্র ₹৪৯৯",
+ "offer.s": "একটি অনুষ্ঠান, আপনাদের নাম, তারিখ আর গুগল ম্যাপ",
+ "tg.a": "সব প্ল্যানে",
+ "tg.s": "স্টার্টার থেকে",
+ "tg.c": "ক্লাসিক থেকে",
+ "tg.r": "রয়্যাল",
+ "f1h": "বাংলা আর ইংরেজি",
+ "f1p": "এক ট্যাপে পুরো নিমন্ত্রণ বদলে যায়। বড়রা পড়বেন বাংলায়, অফিসের বন্ধুরা ইংরেজিতে।",
+ "f2h": "গুগল ম্যাপে ভেন্যু",
+ "f2p": "এক ট্যাপেই রাস্তা চেনা যায়। স্টার্টার থেকে কাছের চেনা জায়গা দিয়ে আঁকা ম্যাপও থাকে।",
+ "f3h": "বাংলা তারিখ",
+ "f3p": "ইংরেজি তারিখের পাশেই বাংলা তারিখ, ঠিক যেমন কার্ডে থাকে। ক্লাসিক আর রয়্যালে লগ্নের সময়ও থাকে।",
+ "f4h": "এক ট্যাপে আরএসভিপি",
+ "f4p": "অতিথিরা এক ট্যাপে জানিয়ে দেন আসছেন কি না। উত্তর পৌঁছে যায় আপনার ইমেলে।",
+ "f5h": "কাউন্টডাউন আর ক্যালেন্ডার",
+ "f5p": "আর কত দিন বাকি দেখা যায়, আর তারিখটা ফোনের ক্যালেন্ডারে তুলে রাখা যায়।",
+ "f6h": "সাইটে আপনাদের ছবি",
+ "f6p": "শুধু নাম আর তারিখ নয়, নিমন্ত্রণের ভেতরে আপনাদের নিজের ছবি।",
+ "f7h": "দুই বাড়ির আলাদা লিংক",
+ "f7p": "কনের অতিথিরা পান বিয়ের লিংক, বরের অতিথিরা বৌভাতের। একই সাইট, আলাদা অনুষ্ঠান।",
+ "f8h": "ছাপানো কার্ডে কিউআর কোড",
+ "f8p": "বড়দের জন্য কার্ড ছাপাচ্ছেন? কার্ডের কোড স্ক্যান করলেই খুলবে সাইট। স্টার্টারে ₹২৯৯ বাড়তি।",
+ "f9h": "ক্যাটারারের জন্য অতিথি তালিকা",
+ "f9p": "কে কোন অনুষ্ঠানে আসছেন তার পরিষ্কার তালিকা, সরাসরি দিয়ে দেওয়ার মতো।",
+ "sh.eyebrow": "সব প্ল্যানে",
+ "sh.h2": "ফ্যামিলি গ্রুপে একটা লিংক, ব্যস, সবাই নিমন্ত্রিত।",
+ "sh.p": "যেকোনো মেসেজের মতোই হোয়াটসঅ্যাপে পাঠান। খোলার আগেই দেখা যায় আপনাদের নাম আর ছবি। যেকোনো ফোনে খোলে, অ্যাপ বা লগইন লাগে না।",
+ "sh.day": "ফ্যামিলি গ্রুপ",
+ "sh.t": "দেবলীনা ও ঋতমের শুভ বিবাহ",
+ "sh.m1": "আমাদের বিয়ে! সবাই আসবেন 🙏",
+ "sh.m2": "খুলে দেখলাম! কী সুন্দর। আমরা আসছি ❤️",
+ "nm.eyebrow": "এখনই দেখুন",
+ "nm.h2": "নিমন্ত্রণে নিজেদের নাম বসিয়ে দেখুন।",
+ "nm.p": "দুজনের নাম লিখে বেসিক নমুনাটা খুলুন। তারিখ আর ভেন্যু উদাহরণ মাত্র। আপনি যা লেখেন তা আমরা জমা রাখি না।",
+ "nm.a": "কনের নাম",
+ "nm.b": "বরের নাম",
+ "nm.btn": "আমাদের নিমন্ত্রণ দেখান",
+ "demos.p": "লাল-সোনালি থেকে খবরের কাগজের প্রথম পাতা, আটটা আলাদা ধরন। আপনারটায় থাকবে আপনাদের নাম, তারিখ আর ভেন্যু। নমুনাগুলোতে নানা প্ল্যানের ফিচার আছে; কোন প্ল্যানে কী আছে তা নিচের তালিকায় দেখুন।",
+ "real.cta": "এমন একটা চান? জিজ্ঞেস করুন",
+ "steps.h2": "একটা মেসেজ থেকে তৈরি নিমন্ত্রণ, সাধারণত দুদিনে।",
+ "s1h": "টেমপ্লেট বাছুন",
+ "s1p": "নমুনা খুলে দেখুন, নিজেদের নাম বসিয়ে দেখুন, আর পছন্দের প্ল্যান বাছুন।",
+ "s2h": "বুক করুন",
+ "s2p": "বেসিক ₹৪৯৯, একবারেই। বড় প্ল্যানে অর্ধেক এখন, অর্ধেক ডেলিভারির সময়। ইউপিআই, কার্ড বা নেট ব্যাংকিং।",
+ "s3h": "তথ্য পাঠান",
+ "s3p": "নাম, তারিখ, সময় আর ভেন্যু পাঠান, ইনস্টাগ্রাম ডিএম-এ বা নিচের ফর্মে।",
+ "s4h": "লিংক পাঠান",
+ "s4p": "সাধারণত ৪৮ ঘণ্টায় লাইভ। আপনার সংশোধন করে দিই, তারপর সবাইকে পাঠিয়ে দিন।",
+ "pk.h2": "শুরু ₹৪৯৯ থেকে। দরকার হলে তবেই বেশি নিন।",
+ "pk.p": "বেসিক, স্টার্টার আর ক্লাসিক শেষ অনুষ্ঠানের পর ৩ মাস লাইভ থাকে। রয়্যাল থাকে এক বছর।",
+ "bs.1": "একটি অনুষ্ঠান",
+ "bs.2": "ট্র্যাডিশনাল, আধুনিক মিনিমাল বা আইবুড়োভাত টেমপ্লেট",
+ "bs.3": "নাম, সময়, ইংরেজি আর বাংলা তারিখ",
+ "bs.4": "গুগল ম্যাপে ভেন্যু",
+ "bs.5": "বাংলা আর ইংরেজি",
+ "bs.6": "হোয়াটসঅ্যাপের জন্য একটাই লিংক",
+ "bs.7": "১ বার সংশোধন",
+ "bs.h": "বেসিক",
+ "bs.for": "একটি অনুষ্ঠান, যা দরকার",
+ "bs.btn": "বেসিক নিন",
+ "st.1": "বেসিকের সবকিছু",
+ "st.2": "২টি পর্যন্ত অনুষ্ঠান, যেকোনো টেমপ্লেট",
+ "st.3": "এক ট্যাপে আরএসভিপি, উত্তর ইমেলে",
+ "st.4": "কাউন্টডাউন আর ক্যালেন্ডার বোতাম",
+ "st.5": "কাছের চেনা জায়গা সহ আঁকা ম্যাপ",
+ "st.6": "১ বার সংশোধন",
+ "st.h": "স্টার্টার",
+ "st.for": "দুটি অনুষ্ঠান, উত্তর সহ",
+ "st.btn": "স্টার্টার নিয়ে জানুন",
+ "cl.1": "স্টার্টারের সবকিছু",
+ "cl.2": "৫টি পর্যন্ত অনুষ্ঠান, প্রতিটির আলাদা অতিথি সংখ্যা",
+ "cl.3": "সাইটে আপনাদের ছবি",
+ "cl.4": "কনে আর বরের অতিথিদের আলাদা লিংক",
+ "cl.5": "লগ্নের সময়",
+ "cl.6": "ছাপানো কার্ডের জন্য কিউআর কোড",
+ "cl.7": "বিয়ের পরে ফটো মোজাইক",
+ "cl.8": "২ বার সংশোধন",
+ "cl.h": "ক্লাসিক",
+ "cl.for": "পুরো বাঙালি বিয়ে",
+ "cl.btn": "ক্লাসিক নিয়ে জানুন",
+ "ro.1": "ক্লাসিকের সবকিছু",
+ "ro.2": "নিজের রং আর মনোগ্রাম",
+ "ro.3": "যত খুশি অনুষ্ঠান আর অতিথি-লিংক",
+ "ro.4": "ক্যাটারারের জন্য অতিথি তালিকা",
+ "ro.5": "এক বছরের জন্য নিজস্ব ওয়েব ঠিকানা",
+ "ro.6": "২৪ ঘণ্টায় ডেলিভারি",
+ "ro.7": "এক বছর লাইভ",
+ "ro.h": "রয়্যাল",
+ "ro.for": "শুধু আপনাদের জন্য ডিজাইন",
+ "ro.btn": "রয়্যাল নিয়ে জানুন",
+ "pk.soon": "শীঘ্রই আসছে",
+ "pk.now": "এখনই পাওয়া যাচ্ছে",
+ "price.starter": "₹৯৯৯",
+ "pk.addons": "স্টার্টারে অ্যাড-অন: ফটো মোজাইক ₹৪৯৯ · ছাপানো কার্ডের কিউআর কোড ₹২৯৯। যেকোনো প্ল্যানের সঙ্গে: ছাপার উপযোগী কার্ড ডিজাইন (PDF) ₹৪৯৯।",
+ "cr.0": "অনুষ্ঠান",
+ "cv.0": "১",
+ "cv.1": "২",
+ "cv.2": "৫",
+ "cv.3": "যত খুশি",
+ "cr.1": "টেমপ্লেট",
+ "cv.4": "৩",
+ "cv.5": "সব",
+ "cv.6": "নিজস্ব",
+ "cr.2": "বাংলা আর ইংরেজি",
+ "cr.3": "গুগল ম্যাপ",
+ "cr.4": "বাংলা তারিখ",
+ "cr.5": "হোয়াটসঅ্যাপ লিংক",
+ "cr.6": "আরএসভিপি",
+ "cv.7": "প্রতি অনুষ্ঠানে",
+ "cr.7": "কাউন্টডাউন আর ক্যালেন্ডার",
+ "cr.8": "চেনা জায়গা সহ আঁকা ম্যাপ",
+ "cr.9": "আপনাদের ছবি",
+ "cr.10": "দুই বাড়ির আলাদা লিংক",
+ "cr.11": "লগ্নের সময়",
+ "cr.12": "কিউআর কোড",
+ "cv.8": "+₹২৯৯",
+ "cr.13": "ফটো মোজাইক",
+ "cv.9": "+₹৪৯৯",
+ "cr.14": "ক্যাটারারের তালিকা",
+ "cr.15": "নিজস্ব ওয়েব ঠিকানা",
+ "cv.10": "বাড়তি খরচে",
+ "cv.11": "১ বছর",
+ "cr.16": "সংশোধন",
+ "cv.12": "কথা অনুযায়ী",
+ "cr.17": "লাইভ থাকে",
+ "cv.13": "৩ মাস*",
+ "cmp.h": "কোন প্ল্যানে কী আছে",
+ "cmp.n": "* শেষ অনুষ্ঠানের পর থেকে। নিজস্ব ওয়েব ঠিকানার জন্য ডোমেনের দাম আর ₹৫০০ সেটআপ লাগে।",
+ "mo.eyebrow": "বিয়ের পরে",
+ "mo.h2": "বিয়ের দিনের ছবিগুলো মিলে হয়ে যায় আপনাদের একটা বড় ছবি।",
+ "mo.p": "দূর থেকে দেখলে আপনাদের ছবি। কাছে আনলে সেদিনের শত শত মুহূর্ত। ক্লাসিক আর রয়্যালে অন্তর্ভুক্ত, স্টার্টারে ₹৪৯৯ বাড়তি।",
+ "mo.need": "এরকম মোজাইক বানাতে আপনাদের অনুষ্ঠানের অন্তত ১৫০টি ছবি লাগবে।",
+ "mo.btn": "নমুনা খুলে বড় করে দেখুন",
+ "mo.d": "শুধু বোঝানোর জন্য। এই নমুনাটি স্টক ছবি দিয়ে তৈরি একটা কার্টুন। আপনাদেরটা তৈরি হবে অনুষ্ঠানের পরে, আপনাদের নিজের ছবি দিয়ে, তাই দেখতে আলাদা হবে।",
+ "nav.mos": "ফটো মোজাইক",
+ "a2": "হ্যাঁ। ক্লাসিক আর রয়্যালে কার্ডের জন্য কিউআর কোড থাকে, স্টার্টারে ₹২৯৯ দিয়ে নেওয়া যায়। ₹৪৯৯-এ ছাপার উপযোগী কার্ডও (PDF) ডিজাইন করে দিই।",
+ "a3": "বেসিক, স্টার্টার আর ক্লাসিক শেষ অনুষ্ঠানের পর ৩ মাস লাইভ থাকে। রয়্যাল নিজস্ব ওয়েব ঠিকানায় এক বছর লাইভ থাকে।",
+ "a5": "নাম, অনুষ্ঠানের তারিখ আর সময়, আর ভেন্যু। ক্লাসিক আর রয়্যালে আপনাদের ছবিও লাগবে।",
+ "q6": "অতিথিরা কি সাইটেই উত্তর দিতে পারেন?",
+ "a6": "স্টার্টার প্ল্যান থেকে পারেন। উত্তর যায় আপনাদের ইমেলে, আর অনুষ্ঠানের ৯০ দিন পরে আমাদের দিক থেকে মুছে ফেলি। বেসিকে উত্তর দেওয়ার ফর্ম নেই, অতিথিরা আপনার মেসেজেই উত্তর দেবেন।",
+ "close.sub": "মাঘ-ফাল্গুনে বিয়ে? এখনই বুক করুন, সময়মতো পাঠান।",
+ "close.cta": "আপনাদের নাম বসিয়ে দেখুন",
+ "close.pay": "₹৪৯৯-এ বেসিক বুক করুন",
+ "pay.terms": "বেসিকে পুরো টাকা একবারেই। অন্য প্ল্যানে শুরুতে ৫০% আর ডেলিভারির সময় বাকিটা, অথবা শুরুতেই পুরোটা। যাঁর কাছে লিংক আছে তিনিই নিমন্ত্রণ দেখতে পারেন। টাকা দিলেই কাজ শুরু হয়ে যায়, তাই বাতিল করলে যা দিয়েছেন তার অর্ধেক ফেরত পাবেন। আমরা ডেলিভারি দিতে না পারলে পুরো টাকা ফেরত। সব তথ্য পাওয়ার পর সাধারণত ৪৮ ঘণ্টার মধ্যে ডেলিভারি দিই; এটাই আমাদের সাধারণ সময়, কোনো নিশ্চয়তা নয়। বেসিক, স্টার্টার আর ক্লাসিক শেষ অনুষ্ঠানের পর ৩ মাস, রয়্যাল এক বছর লাইভ থাকে।"
 });
 var UI = {
   en: { title: "Nimontron · Bengali wedding invitation websites", via: function (h) { return " by Instagram DM to @" + h; }, viaWa: " on WhatsApp",
-        left: function (a, b) { return a + " of " + b; }, book: "Message us your names, event dates and venues. We reply with your free preview and the payment details.",
+        left: function (a, b) { return a + " of " + b; }, book: "Message us your names, event dates and venues. We reply with the next steps.",
         bookUpi: "Pay the 50% deposit to this UPI ID, then send us the screenshot.", copy: "Copy UPI ID", copied: "Copied", selected: "Selected" },
   bn: { title: "নিমন্ত্রণ · বাঙালি বিয়ের নিমন্ত্রণ-ওয়েবসাইট", via: function (h) { return " ইনস্টাগ্রাম ডিএম-এ (@" + h + ")"; }, viaWa: " হোয়াটসঅ্যাপে",
-        left: function (a, b) { return bnNum(b) + "টির মধ্যে " + bnNum(a) + "টি"; }, book: "নাম, অনুষ্ঠানের তারিখ আর ভেন্যু মেসেজ করুন। আমরা বিনামূল্যে নমুনা আর পেমেন্টের তথ্য পাঠিয়ে দেব।",
+        left: function (a, b) { return bnNum(b) + "টির মধ্যে " + bnNum(a) + "টি"; }, book: "নাম, অনুষ্ঠানের তারিখ আর ভেন্যু মেসেজ করুন। এরপর কী করতে হবে আমরা জানিয়ে দেব।",
         bookUpi: "এই ইউপিআই আইডি-তে ৫০% পাঠিয়ে স্ক্রিনশট পাঠান।", copy: "ইউপিআই আইডি কপি করুন", copied: "কপি হয়েছে", selected: "সিলেক্ট হয়েছে" }
 };
 function bnNum(n) { return String(n).replace(/\d/g, function (d) { return "০১২৩৪৫৬৭৮৯"[d]; }); }
@@ -790,9 +1059,8 @@ function bnNum(n) { return String(n).replace(/\d/g, function (d) { return "০�
 (function () {
   var msgs = {
     hello: "Hi Nimontron! I'd like to know more about invitation websites.",
-    preview: "Hi Nimontron! Please make a free preview for us.\nNames: \nEvent(s): \nDate(s): \nVenue(s): ",
-    starter: "Hi Nimontron! We'd like the Starter package (Rs 1,499).\nNames: \nDate: ",
-    mini: "Hi Nimontron! We'd like the Mini package (Rs 699).\nNames: \nDate: ",
+    starter: "Hi Nimontron! We'd like the Starter package (Rs 999).\nNames: \nDate: ",
+    basic: "Hi Nimontron! We'd like the Basic package (Rs 499).\nNames: \nDate: ",
     classic: "Hi Nimontron! We'd like the Classic founding offer (Rs 1,999).\nNames: \nDates: ",
     royal: "Hi Nimontron! We'd like the Royal package (Rs 7,999).\nNames: \nDates: ",
     deposit: "Hi Nimontron! We'd like to pay the 50% deposit to book.\nNames: \nPackage: ",

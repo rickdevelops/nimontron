@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Galada&family=Marcellus&family=Tiro+Bangla:ital@0;1&family=Figtree:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600&display=swap">
 <!--
   Nimontron free invite (v1). The whole invitation lives in the link itself (?d=...), nothing is stored on a server.
-  Links are made by free-invitation-maker.html. Text is shown as plain text only; no HTML or custom links are accepted.
+  Links were made by the old free maker; this page keeps them working. Text is shown as plain text only; no HTML or custom links are accepted.
 -->
 <style>
   :root { --bg:#FBF3E4; --card:#FFFDF8; --ink:#2A1418; --soft:#7A5F63; --accent:#B3202A; --gold:#C8932E; --line:#EADBBE; --btn:#B3202A; --btn-ink:#fff; }
@@ -78,12 +78,12 @@
   var L = {
     en: { eyebrow: { biye:"Wedding", boubhat:"Bou Bhat & Reception", aiburobhat:"Aiburobhat", gayeholud:"Gaye Holud", annaprashan:"Annaprashan", birthday:"Birthday", griha:"Griha Probesh", anniversary:"Anniversary", other:"You're invited" },
           and:"&", map:"Open in Google Maps", cal:"Add to calendar", by:"With love from", days:function (n) { return n + (n === 1 ? " day to go" : " days to go"); }, today:"It's today!",
-          made:"Made free with 💌 Nimontron", make:"Make your own free invite →", up:"Want RSVP, a venue map with landmarks and Bangla + English? See nimontron.shop",
-          sample:"This is a sample. Make your own free invitation link below." },
+          made:"Made free with 💌 Nimontron", make:"", up:"Want RSVP, a venue map with landmarks and Bangla + English? See nimontron.shop",
+          sample:"This is a sample." },
     bn: { eyebrow: { biye:"শুভ বিবাহ", boubhat:"বৌভাত ও প্রীতিভোজ", aiburobhat:"আইবুড়োভাত", gayeholud:"গায়ে হলুদ", annaprashan:"শুভ অন্নপ্রাশন", birthday:"শুভ জন্মদিন", griha:"গৃহপ্রবেশ", anniversary:"বিবাহবার্ষিকী", other:"সাদর আমন্ত্রণ" },
           and:"ও", map:"গুগল ম্যাপে খুলুন", cal:"ক্যালেন্ডারে রাখুন", by:"নিবেদক", days:function (n) { return "আর " + bn(n) + " দিন বাকি"; }, today:"আজই সেই দিন!",
-          made:"💌 Nimontron দিয়ে বিনামূল্যে তৈরি", make:"আপনার নিমন্ত্রণও বিনামূল্যে বানান →", up:"আরএসভিপি, ল্যান্ডমার্ক সহ ম্যাপ আর বাংলা + ইংরেজি চান? দেখুন nimontron.shop",
-          sample:"এটি একটি নমুনা। নিচের লিংক থেকে নিজের নিমন্ত্রণ বিনামূল্যে বানিয়ে নিন।" }
+          made:"💌 Nimontron দিয়ে বিনামূল্যে তৈরি", make:"", up:"আরএসভিপি, ল্যান্ডমার্ক সহ ম্যাপ আর বাংলা + ইংরেজি চান? দেখুন nimontron.shop",
+          sample:"এটি একটি নমুনা।" }
   };
   /* Default messages, same text as the maker. A link with dm:1 uses these, which keeps links short. */
   var MSG = {"bn":{"biye":"সবিনয় নিবেদন, এই শুভ বিবাহ অনুষ্ঠানে আপনার সবান্ধব উপস্থিতি ও আশীর্বাদ একান্তভাবে প্রার্থনা করি।","boubhat":"সবিনয় নিবেদন, নবদম্পতিকে আশীর্বাদ করতে বৌভাত ও প্রীতিভোজে আপনার সবান্ধব উপস্থিতি প্রার্থনা করি।","aiburobhat":"বিয়ের আগে শেষ আইবুড়োভাত! আপনাকে ছাড়া এই আনন্দ অসম্পূর্ণ। অবশ্যই আসবেন।","gayeholud":"হলুদের রঙে, গানে আর আনন্দে মেতে উঠতে গায়ে হলুদের অনুষ্ঠানে আপনাকে সাদর আমন্ত্রণ।","annaprashan":"আমাদের আদরের সোনার শুভ অন্নপ্রাশন উপলক্ষে আপনার উপস্থিতি ও আশীর্বাদ প্রার্থনা করি।","birthday":"জন্মদিনের আনন্দ ভাগ করে নিতে আপনাকে সাদর আমন্ত্রণ। অবশ্যই আসবেন।","griha":"আমাদের নতুন বাড়ির গৃহপ্রবেশ অনুষ্ঠানে আপনার সবান্ধব উপস্থিতি ও আশীর্বাদ প্রার্থনা করি।","anniversary":"আমাদের বিবাহবার্ষিকীর আনন্দ-অনুষ্ঠানে আপনাকে সাদর আমন্ত্রণ।","other":"আমাদের এই আনন্দ-অনুষ্ঠানে আপনার উপস্থিতি একান্তভাবে কাম্য।"},"en":{"biye":"With the blessings of our elders, we warmly invite you and your family to the wedding. Your presence and blessings would mean the world to us.","boubhat":"Please join us for the Bou Bhat and reception to bless the newly married couple.","aiburobhat":"One last Aiburobhat before the wedding! It won't be the same without you. Please come.","gayeholud":"Come in yellow, bring your songs. You're warmly invited to the Gaye Holud.","annaprashan":"Please join us and bless our little one at the Annaprashan (first rice ceremony).","birthday":"Come celebrate with us. Cake, food and good company are waiting for you.","griha":"We're moving into our new home. Please join us for the Griha Probesh and bless the new beginning.","anniversary":"Please join us as we celebrate our wedding anniversary.","other":"We would love to have you with us on this happy occasion."}};
@@ -211,7 +211,6 @@
 
   var made = document.getElementById("made");
   made.appendChild(document.createTextNode(t.made + " · "));
-  var mk = el("a", "", t.make); mk.href = "free-invitation-maker.html?ref=" + (isSample ? "sample-invite" : "guest-invite") + "&l=" + c.l; made.appendChild(mk);
   var up = el("a", "up", t.up); up.href = "index.html?ref=" + (isSample ? "sample-invite" : "guest-invite") + "&lang=" + c.l; made.appendChild(up);
   if (isSample) { var s = document.getElementById("sample"); s.textContent = t.sample; s.hidden = false; }
 })();

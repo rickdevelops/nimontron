@@ -1,0 +1,74 @@
+{
+  "demo": true,
+  "theme": "traditional",
+  "lang": "bn",
+  "title": {
+    "bn": "দেবলীনা ও ঋতমের শুভ বিবাহ",
+    "en": "Debolina & Ritam's Wedding"
+  },
+  "invocation": {
+    "bn": "শ্রী শ্রী প্রজাপতয়ে নমঃ",
+    "en": "Sri Sri Prajapataye Namah"
+  },
+  "eyebrow": {
+    "bn": "শুভ বিবাহ",
+    "en": "Shubho Bibaho"
+  },
+  "names": [
+    {
+      "bn": "দেবলীনা",
+      "en": "Debolina"
+    },
+    {
+      "bn": "ঋতম",
+      "en": "Ritam"
+    }
+  ],
+  "joiner": {
+    "bn": "ও",
+    "en": "&"
+  },
+  "petalColors": [
+    "#E8A33D",
+    "#F2C14E",
+    "#C2412D",
+    "#F6E1B5"
+  ],
+  "events": [
+    {
+      "id": "biye",
+      "name": {
+        "bn": "শুভ বিবাহ",
+        "en": "The Wedding"
+      },
+      "date": "2027-02-14",
+      "time": "19:00",
+      "hours": 5,
+      "venue": {
+        "name": {
+          "bn": "নবরত্ন ব্যাঙ্কোয়েট",
+          "en": "Nabaratna Banquet"
+        },
+        "address": {
+          "bn": "সিএফ ব্লক, সেক্টর ১, সল্টলেক, কলকাতা ৭০০০৬৪",
+          "en": "CF Block, Sector 1, Salt Lake, Kolkata 700064"
+        },
+        "mapQuery": "CF Block, Salt Lake, Kolkata"
+      },
+      "bengaliDate": {
+        "bn": "১ ফাল্গুন ১৪৩৩",
+        "en": "1 Falgun 1433"
+      }
+    }
+  ],
+  "rsvp": false,
+  "mapEmbed": true,
+  "petals": true,
+  "message": {
+    "bn": "আমাদের শুভ বিবাহে আপনার সবান্ধব উপস্থিতি ও আশীর্বাদ প্রার্থনা করি।",
+    "en": "We joyfully invite you to our wedding. Your presence and blessings would mean a lot to us."
+  },
+  "countdown": false,
+  "calendar": false,
+  "tryNames": true
+}

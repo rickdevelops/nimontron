@@ -17,8 +17,8 @@
     {
       "id": "mukhebhaat", "name": { "bn": "অন্নপ্রাশন", "en": "Annaprashan" },
       "note": { "bn": "পুজো সকাল ১০টায়, মধ্যাহ্নভোজ দুপুর ১টা থেকে", "en": "Puja at 10 am, lunch from 1 pm" },
-      "date": "2026-11-22", "time": "10:00", "hours": 6,
-      "bengaliDate": { "bn": "৬ অগ্রহায়ণ ১৪৩৩", "en": "6 Agrahayan 1433" },
+      "date": "2027-02-21", "time": "10:00", "hours": 6,
+      "bengaliDate": { "bn": "৮ ফাল্গুন ১৪৩৩", "en": "8 Falgun 1433" },
       "venue": {
         "name": { "bn": "আনন্দ ভবন", "en": "Ananda Bhawan" },
         "address": { "bn": "৭৭ নাগেরবাজার রোড, দমদম, কলকাতা ৭০০০২৮", "en": "77 Nagerbazar Road, Dum Dum, Kolkata 700028" },

@@ -12,18 +12,20 @@
 
   var D = document;
   var CHECKOUT_SRC = "https://checkout.razorpay.com/v1/checkout.js";
-  /* Display prices in rupees. The Worker holds the real ones; keep both lists the same. */
+  /* Display prices in rupees. The Worker holds the real ones; keep both lists the same.
+     soon: true = shown on the site but not payable yet. Remove it (and the "Opening soon" label in index.html) when the plan opens. */
   var PLANS = {
-    mini: { en: "Mini", bn: "মিনি", price: 699 },
-    starter: { en: "Starter", bn: "স্টার্টার", price: 1499 },
-    classic: { en: "Classic", bn: "ক্লাসিক", price: 1999 },
-    royal: { en: "Royal", bn: "রয়্যাল", price: 7999 }
+    basic: { en: "Basic", bn: "বেসিক", price: 499, fullOnly: true },
+    starter: { en: "Starter", bn: "স্টার্টার", price: 999, soon: true },
+    classic: { en: "Classic", bn: "ক্লাসিক", price: 1999, soon: true },
+    royal: { en: "Royal", bn: "রয়্যাল", price: 7999, soon: true }
   };
 
   var T = {
     en: {
       full: "Pay in full", fullSub: "Nothing to pay on delivery", best: "Best choice",
       half: "Pay 50% now", halfSub: function (r) { return "then " + r + " on delivery"; },
+      refund: "Work starts when you pay. If you cancel, you get half back.",
       secure: "Secure payment by Razorpay · UPI, cards, net banking, wallets",
       perkLead: "Pay in full and get: ", pkg: "Package", close: "Close", tryAgain: "Try again", maybeLater: "Maybe later",
       opening: "Opening secure checkout…", confirming: "Confirming your payment…",
@@ -40,8 +42,8 @@
       dFullBody: function (d, r) { return "Reserve your spot with just " + d + " now. The remaining " + r + " is due on delivery."; },
       dFullBtn: function (d) { return "Pay the " + d + " deposit instead"; },
       dHalfTitle: "No problem",
-      dHalfBody: "Want to see it first? We'll make a free preview with your names.",
-      dHalfBtn: "Get my free preview",
+      dHalfBody: "Have a question first? Message us and we'll help you choose.",
+      dHalfBtn: "Message us",
       okFull: "Payment received. Thank you!", okHalf: "Deposit received. Thank you!",
       custTitle: "Your details", custBody: "So we can reach you about your invitation. We use these only for your order.", custName: "Your name", custPhone: "Phone number (WhatsApp if possible)", custEmail: "Email (optional)", custGo: "Continue to payment", errName: "Please enter your name.", errPhone: "Please enter a valid phone number, for example 98XXXXXXXX.", errEmail: "That email does not look right. You can leave it empty.",
       okBodyNote: "Your spot is booked. We have received your payment details and will message you shortly. To get started, send us your names, event dates and venues on Instagram.",
@@ -56,6 +58,7 @@
     bn: {
       full: "পুরো টাকা দিন", fullSub: "ডেলিভারির সময় আর কিছু দিতে হবে না", best: "সেরা পছন্দ",
       half: "এখন ৫০% দিন", halfSub: function (r) { return "বাকি " + r + " ডেলিভারির সময়"; },
+      refund: "টাকা দিলেই কাজ শুরু হয়। বাতিল করলে অর্ধেক ফেরত পাবেন।",
       secure: "রেজরপে-র নিরাপদ পেমেন্ট · ইউপিআই, কার্ড, নেট ব্যাংকিং, ওয়ালেট",
       perkLead: "পুরোটা দিলে পাবেন: ", pkg: "প্যাকেজ", close: "বন্ধ করুন", tryAgain: "আবার চেষ্টা করুন", maybeLater: "পরে করব",
       opening: "নিরাপদ পেমেন্ট খুলছে…", confirming: "আপনার পেমেন্ট যাচাই হচ্ছে…",
@@ -72,8 +75,8 @@
       dFullBody: function (d, r) { return "মাত্র " + d + " দিয়ে জায়গা পাকা করুন। বাকি " + r + " ডেলিভারির সময়।"; },
       dFullBtn: function (d) { return "বরং " + d + " অগ্রিম দিই"; },
       dHalfTitle: "কোনো সমস্যা নেই",
-      dHalfBody: "আগে দেখে নিতে চান? আপনাদের নামে বিনামূল্যে নমুনা বানিয়ে দেব।",
-      dHalfBtn: "বিনামূল্যে নমুনা নিন",
+      dHalfBody: "আগে কিছু জানতে চান? মেসেজ করুন, বেছে নিতে সাহায্য করব।",
+      dHalfBtn: "মেসেজ করুন",
       okFull: "পেমেন্ট পেয়েছি। ধন্যবাদ!", okHalf: "অগ্রিম পেয়েছি। ধন্যবাদ!",
       custTitle: "আপনার তথ্য", custBody: "আপনার আমন্ত্রণ নিয়ে যোগাযোগ করার জন্য। শুধু এই অর্ডারের জন্যই ব্যবহার হবে।", custName: "আপনার নাম", custPhone: "ফোন নম্বর (সম্ভব হলে হোয়াটসঅ্যাপ)", custEmail: "ইমেল (ঐচ্ছিক)", custGo: "পেমেন্টে এগিয়ে যান", errName: "অনুগ্রহ করে নাম লিখুন।", errPhone: "সঠিক ফোন নম্বর লিখুন, যেমন 98XXXXXXXX।", errEmail: "ইমেলটি ঠিক মনে হচ্ছে না। চাইলে ফাঁকা রাখতে পারেন।",
       okBodyNote: "আপনার জায়গা পাকা। আপনার পেমেন্টের তথ্য আমরা পেয়ে গেছি, শীঘ্রই যোগাযোগ করব। কাজ শুরু করতে ইনস্টাগ্রামে আপনাদের নাম, অনুষ্ঠানের তারিখ আর ভেন্যু পাঠান।",
@@ -115,6 +118,7 @@
     ".np-btn small{font-weight:500;font-size:.78rem;line-height:1.25;opacity:.92}" +
     ".np-full{position:relative;background:linear-gradient(180deg,#D8343B,var(--red,#C0262D));color:#fff;box-shadow:0 14px 30px -14px rgba(192,38,45,.8),inset 0 1px 0 rgba(255,255,255,.25)}" +
     ".np-tag{position:absolute;top:-9px;right:14px;background:linear-gradient(180deg,var(--gold2,#F6D58E),var(--gold,#E9B65A));color:#2A1305;font:800 .64rem/1 var(--f-body,inherit);letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:999px}" +
+    ".np-refund{display:block;font-size:.86rem;line-height:1.4;opacity:.9}" +
     ".np-half{background:color-mix(in srgb,currentColor 9%,transparent);color:inherit;font-size:.92rem;padding:10px 14px}" +
     ".np-sec{margin:0;font-size:.74rem;line-height:1.3;text-align:center;opacity:.7}" +
     ".np-box{display:grid;gap:10px;margin:2px 0 6px}" +
@@ -430,15 +434,15 @@
 
   function paymentFailed(plan, mode, reason) {
     var t = tx(), acts = [{ label: t.tryAgain, onClick: function () { begin(plan, mode); } }];
-    if (mode === "full") acts.push({ label: t.dFullBtn(money(deposit(plan))), kind: "ghost", onClick: function () { begin(plan, "deposit"); } });
+    if (mode === "full" && !PLANS[plan].fullOnly) acts.push({ label: t.dFullBtn(money(deposit(plan))), kind: "ghost", onClick: function () { begin(plan, "deposit"); } });
     acts.push({ label: t.close, kind: "link", onClick: closeDialog });
     dialog({ title: t.failTitle, body: (typeof reason === "string" ? reason + ". " : "") + t.failBody, acts: acts });
   }
 
-  /* They closed checkout without paying. Full -> offer the smaller deposit; deposit -> offer the free preview. */
+  /* They closed checkout without paying. Full -> offer the smaller deposit; deposit -> offer to answer questions. */
   function cancelled(plan, mode) {
     var t = tx();
-    if (mode === "full") {
+    if (mode === "full" && !PLANS[plan].fullOnly) {
       dialog({
         title: t.dFullTitle, body: t.dFullBody(money(deposit(plan)), money(balance(plan))),
         acts: [
@@ -469,6 +473,11 @@
       full.appendChild(el("span", "", t.full + " · " + money(PLANS[plan].price)));
       full.appendChild(el("small", "", p || t.fullSub));
       full.addEventListener("click", function () { choose(plan, "full"); });
+      wrap.appendChild(el("small", "np-refund", t.refund));
+      if (PLANS[plan].fullOnly) {
+        full.addEventListener("pointerenter", warm, { once: true }); full.addEventListener("focus", warm, { once: true });
+        wrap.appendChild(full); return;
+      }
       var half = el("button", "np-btn np-half"); half.type = "button";
       half.appendChild(el("span", "", t.half + " · " + money(deposit(plan))));
       half.appendChild(el("small", "", t.halfSub(money(balance(plan)))));
@@ -485,7 +494,7 @@
       if (card.querySelector(".np-pay")) return;
       var cta = card.querySelector(".js-wa[data-msg]");
       var plan = cta && cta.getAttribute("data-msg");
-      if (!plan || !PLANS[plan]) return;
+      if (!plan || !PLANS[plan] || PLANS[plan].soon) return;
       var foot = el("div", "np-foot");
       cta.parentNode.insertBefore(foot, cta);
       foot.appendChild(payButtons(plan, plan === "classic"));
@@ -504,10 +513,10 @@
     var holder = el("div", "np-pay");
     function plan() { return sel.value; }
     function renderSel() {
-      var keep = sel.value || "classic";
+      var keep = sel.value || "basic";
       label.textContent = tx().pkg;
       sel.textContent = "";
-      Object.keys(PLANS).forEach(function (k) {
+      Object.keys(PLANS).filter(function (k) { return !PLANS[k].soon; }).forEach(function (k) {
         var o = el("option", "", PLANS[k][lang()] + " · " + money(PLANS[k].price)); o.value = k; sel.appendChild(o);
       });
       sel.value = keep;
@@ -516,7 +525,7 @@
       var t = tx(), p = perk(), id = plan();
       holder.textContent = "";
       var full = el("button", "np-btn np-full"); full.type = "button";
-      full.appendChild(el("span", "np-tag", t.best));
+      if (!PLANS[id].fullOnly) full.appendChild(el("span", "np-tag", t.best));
       full.appendChild(el("span", "", t.full + " · " + money(PLANS[id].price)));
       full.appendChild(el("small", "", p || t.fullSub));
       full.addEventListener("click", function () { choose(plan(), "full"); });
@@ -524,7 +533,7 @@
       half.appendChild(el("span", "", t.half + " · " + money(deposit(id))));
       half.appendChild(el("small", "", t.halfSub(money(balance(id)))));
       half.addEventListener("click", function () { choose(plan(), "deposit"); });
-      holder.appendChild(full); holder.appendChild(half);
+      holder.appendChild(el("small", "np-refund", t.refund)); holder.appendChild(full); if (!PLANS[id].fullOnly) holder.appendChild(half);
     }
     sel.addEventListener("change", renderBtns);
     sel.addEventListener("focus", warm, { once: true });

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<title>Guest photo mosaic · Nimontron</title>
+<meta name="description" content="Sample photo mosaic: your portrait, made after the wedding from your own photos. By Nimontron.">
+<meta property="og:title" content="Your guests' photos, one portrait of you two">
+<meta property="og:image" content="https://nimontron.shop/mosaic/original.jpg">
+<meta property="og:url" content="https://nimontron.shop/mosaic/">
+<link rel="canonical" href="https://nimontron.shop/mosaic/">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0d1c;--deep:#280713;--ink:#fff4e2;--soft:#e6c9bd;--gold:#f0bd5e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hind Siliguri",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1120px;margin:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+h1,h2{font-family:"Tiro Bangla",Georgia,serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,46px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:18px;font-weight:600;margin:0 0 4px}
+p{margin:12px 0 0;max-width:58ch}.soft,.g p{color:var(--soft)}.small{font-size:14px}strong{color:var(--ink)}
+#v{overflow:auto;aspect-ratio:8/7;max-height:82vh;max-width:100%;margin:auto;border-radius:8px;background:var(--deep);box-shadow:0 24px 50px -20px #000c;overscroll-behavior:contain}
+#w{position:relative;width:100%}#w img{display:block;width:100%;height:auto;max-width:none;cursor:pointer}#w #o{position:absolute;inset:0;height:100%}
+label{display:flex;gap:12px;align-items:center;margin-top:18px}input{flex:1;height:44px;accent-color:var(--gold)}
+.b{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+button{font:600 16px/1.2 "Hind Siliguri",system-ui,sans-serif;min-height:46px;padding:12px 18px;border-radius:999px;border:1px solid var(--gold);background:none;color:var(--ink);cursor:pointer}
+button[aria-pressed=true],#close{background:var(--gold);color:#2b0a13}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.steps{background:var(--deep)}.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:20px}.g p{margin:0}
+dialog{border:0;border-radius:12px;padding:12px;background:#fff7ea;color:#35101c;width:min(380px,calc(100vw - 32px))}
+dialog::backdrop{background:#1a040ccc}#ph{aspect-ratio:1;border-radius:6px;background-color:#e9d9c4}dialog p{margin:10px 0}#close{width:100%}
+@media(max-width:720px){.hero,.g{grid-template-columns:minmax(0,1fr)}}
+.top{max-width:none;margin:0;padding-block:16px 0}.top a{color:var(--gold)}[hidden]{display:none!important}
+label button{min-width:46px;padding:0;font-size:24px;flex:none}.need{padding:12px 16px;border-radius:14px;border:1px solid var(--gold);background:#f0bd5e22}
+.top a{display:inline-block;padding:12px 0}#z{min-width:0}@media (max-width:560px){label[for=z]{width:100%}label[for=z] input{flex:1}}
+</style>
+</head>
+<body>
+<p class="band top"><a href="../index.html#mosaic">← Nimontron</a></p>
+<main>
+<section class="band"><div class="in hero">
+ <div id="v" tabindex="0" aria-label="Cartoon portrait of a couple built from thousands of small photos. Scroll to look around when zoomed in."><div id="w"><img id="m" src="mosaic.jpg" alt="Cartoon portrait of a couple built from thousands of small photos"><img id="o" src="original.jpg" alt="The original photo" hidden></div></div>
+ <div>
+  <h1>Your guests' photos, one portrait of you two</h1>
+  <p class="soft">Zoom in and the picture becomes hundreds of small photos. Tap any one to open it.</p>
+  <label for="z">Zoom <button type="button" id="zo" aria-label="Zoom out">−</button><input id="z" type="range" min="1" max="10" step=".1" value="1"><button type="button" id="zi" aria-label="Zoom in">+</button></label>
+  <div class="b"><button data-p=".40,.32,3.2">His face</button><button data-p=".655,.445,3.2">Her face</button><button data-p=".5,.5,1">Whole picture</button><button id="c" aria-pressed="false">Show original</button></div>
+  <p class="need"><strong>You need at least 150 photos from your event</strong> to make a mosaic like this. With 500, far fewer repeat.</p>
+  <p class="soft small"><strong>For reference only.</strong> This sample is a cartoon portrait made with stock photos. We make yours after your event, from your own photos, so it will look different.</p>
+ </div>
+</div></section>
+<section class="band steps"><div class="in">
+ <h2>How you get yours</h2>
+ <div class="g">
+  <div><h3>Pick one photo of you two</h3><p>A clear, waist-up photo with large faces looks best. We can use it as it is, or as a cartoon.</p></div>
+  <div><h3>Share your photos after the event</h3><p>We need 150 or more. With 500, far fewer repeat.</p></div>
+  <div><h3>Open it anywhere</h3><p>You get the full-size picture to keep, print or share with family.</p></div>
+ </div>
+</div></section>
+</main>
+<dialog id="d" aria-label="One small photo"><div id="ph"></div><p id="t"></p><button id="close">Close</button></dialog>
+<script>
+{const $=i=>document.getElementById(i),v=$('v'),w=$('w'),z=$('z');let M,I;
+const at=(x,y,k)=>{z.value=k;w.style.width=k*100+'%';v.scrollLeft=x*w.clientWidth-v.clientWidth/2;v.scrollTop=y*w.clientHeight-v.clientHeight/2};
+z.oninput=()=>at((v.scrollLeft+v.clientWidth/2)/w.clientWidth,(v.scrollTop+v.clientHeight/2)/w.clientHeight,+z.value);
+const step=f=>{z.value=Math.min(10,Math.max(1,z.value*f));z.oninput()};$('zi').onclick=()=>step(1.5);$('zo').onclick=()=>step(1/1.5);
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>at(...b.dataset.p.split(',').map(Number)));
+$('c').onclick=()=>{const s=$('o').hidden;$('o').hidden=!s;$('c').setAttribute('aria-pressed',s);$('c').textContent=s?'Show mosaic':'Show original'};
+const get=async()=>{if(M)return;M=await(await fetch('map.json')).json();I=new Map;M.c.forEach(([x,y,t,j])=>{for(let a=0;a<t;a++)for(let b=0;b<t;b++)I.set((y+b)*1000+x+a,j)});M.u=new Set(M.c.map(c=>c[3])).size};
+get().catch(()=>{});
+$('m').onclick=async e=>{try{await get()}catch{return}const b=$('m').getBoundingClientRect(),[C,R]=M.g,j=I.get(((e.clientY-b.top)/b.height*R*2|0)*1000+((e.clientX-b.left)/b.width*C*2|0));if(j==null)return;
+ const rows=Math.ceil(M.n/18),s=$('ph').style;s.backgroundImage='url(photos.jpg)';s.backgroundSize='1800% '+rows*100+'%';s.backgroundPosition=j%18/17*100+'% '+(j/18|0)/(rows-1)*100+'%';
+ $('t').textContent='One of the '+M.u+' photos in this picture.';$('d').showModal()};
+$('close').onclick=()=>$('d').close();$('d').onclick=e=>{if(e.target===$('d'))$('d').close()}}
+</script>
+<script src="../stats.js" defer></script>
+</body>
+</html>

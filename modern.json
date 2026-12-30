@@ -18,7 +18,7 @@
     {
       "id": "sangeet", "name": { "bn": "সঙ্গীত সন্ধ্যা", "en": "Sangeet Night" },
       "note": { "bn": "গান, নাচ আর অনেকটা আড্ডা", "en": "Music, dancing and a lot of adda" },
-      "date": "2026-12-11", "time": "19:00", "hours": 4,
+      "date": "2027-02-26", "time": "19:00", "hours": 4,
       "venue": {
         "name": { "bn": "দ্য রুফ, নিউ টাউন", "en": "The Roof, New Town" },
         "address": { "bn": "অ্যাকশন এরিয়া ২, নিউ টাউন, কলকাতা ৭০০১৬১", "en": "Action Area II, New Town, Kolkata 700161" },
@@ -33,7 +33,7 @@
     {
       "id": "wedding", "name": { "bn": "বিয়ে", "en": "The Wedding" },
       "note": { "bn": "লগ্ন রাত ৯টা ১৫ মিনিট", "en": "Lagna at 9:15 pm, dinner from 8" },
-      "date": "2026-12-12", "time": "19:30", "hours": 5,
+      "date": "2027-02-27", "time": "19:30", "hours": 5,
       "venue": {
         "name": { "bn": "দ্য গ্লাসহাউস", "en": "The Glasshouse" },
         "address": { "bn": "মেজর আর্টেরিয়াল রোড, নিউ টাউন, কলকাতা ৭০০১৫৬", "en": "Major Arterial Road, New Town, Kolkata 700156" },

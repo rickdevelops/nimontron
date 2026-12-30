@@ -208,7 +208,7 @@
       '<p class="eyebrow">' + esc(t(b.eyebrow || cfg.eyebrow)) + "</p>" +
       '<h1 class="names">' + cfg.names.map(function (n) { return '<span>' + esc(t(n)) + "</span>"; }).join('<span class="amp">' + esc(t(cfg.joiner || { bn: "ও", en: "&" })) + "</span>") + "</h1>" +
       '<p class="hero-date">' + esc(fmtDate(first.date)) + (first.bengaliDate ? '<span class="bdate">' + esc(t(first.bengaliDate)) + "</span>" : "") + "</p>" +
-      (days >= 0 ? '<p class="countdown">' + (days === 0 ? u("today") : "<b>" + num(days) + "</b> " + u("days")) + "</p>" : "") +
+      (days >= 0 && cfg.countdown !== false ? '<p class="countdown">' + (days === 0 ? u("today") : "<b>" + num(days) + "</b> " + u("days")) + "</p>" : "") +
       "</section>");
 
     // guest-link switcher (demo of separate invites per side)
@@ -231,9 +231,10 @@
         '<dl><div><dt>' + u("time") + "</dt><dd>" + esc(fmtDate(ev.date)) + "<br>" + esc(fmtTime(ev.time)) +
         (ev.bengaliDate ? ' <span class="bdate-inline">· ' + esc(t(ev.bengaliDate)) + "</span>" : "") + "</dd></div>" +
         "<div><dt>" + u("venue") + "</dt><dd><b>" + esc(t(ev.venue.name)) + "</b><br>" + esc(t(ev.venue.address)) + "</dd></div></dl>" +
-        '<a class="map-wrap" href="' + mapLink(ev.venue) + '" target="_blank" rel="noopener">' + miniMap(ev.venue, ev.id) +
+        (cfg.mapEmbed ? '<iframe class="map-embed" title="' + esc(t(ev.venue.name)) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?output=embed&q=' + encodeURIComponent(ev.venue.mapQuery || t(ev.venue.address)) + '" style="width:100%;height:220px;border:0;border-radius:16px"></iframe>' : "") +
+        '<a class="map-wrap" href="' + mapLink(ev.venue) + '" target="_blank" rel="noopener">' + (cfg.mapEmbed ? "" : miniMap(ev.venue, ev.id)) +
         '<span class="map-btn">' + u("openMap") + ' <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3 4 12"/></svg></span></a>' +
-        '<a class="cal-btn" href="' + calLink(ev) + '" target="_blank" rel="noopener">' + u("addCal") + "</a>" +
+        (cfg.calendar === false ? "" : '<a class="cal-btn" href="' + calLink(ev) + '" target="_blank" rel="noopener">' + u("addCal") + "</a>") +
         "</article>");
     });
     html.push("</section>");
@@ -251,8 +252,8 @@
     // the little ones' line, a Bengali card tradition
     if (b.kids || cfg.kids) html.push('<section class="kids"><p>' + esc(t(b.kids || cfg.kids)) + "</p></section>");
 
-    // RSVP
-    html.push('<section class="rsvp" id="rsvp"><h2>' + u("rsvp") + "</h2><p class='sub'>" + u("rsvpSub") + "</p>" +
+    // RSVP (left out when the plan has none)
+    if (cfg.rsvp !== false) html.push('<section class="rsvp" id="rsvp"><h2>' + u("rsvp") + "</h2><p class='sub'>" + u("rsvpSub") + "</p>" +
       '<form id="rsvp-form" novalidate>' +
       '<label for="r-name">' + u("name") + '</label><input id="r-name" name="name" autocomplete="name" required>' +
       '<label for="r-phone">' + u("phone") + '</label><input id="r-phone" name="phone" inputmode="tel" autocomplete="tel">' +
@@ -296,7 +297,7 @@
     root.querySelectorAll("input[name=att]").forEach(function (r) {
       r.addEventListener("change", function () { root.querySelector(".if-yes").hidden = root.querySelector("#r-no").checked; });
     });
-    form.addEventListener("submit", function (e) {
+    if (form) form.addEventListener("submit", function (e) {
       e.preventDefault();
       var err = root.querySelector("#r-err"), name = root.querySelector("#r-name").value.trim();
       var picked = [].slice.call(root.querySelectorAll(".which input:checked"));
@@ -327,9 +328,17 @@
     if (cfg.petals !== false) setTimeout(function () { shower(cfg.petalColors || ["#E8A33D", "#F2C14E", "#C2412D"], cfg.petalCount); }, 350);
   }
 
+  /* "See your names": basic.html?a=Name&b=Name shows a visitor's own names on the sample. Nothing is saved or sent. */
+  function tryNames(cfg) {
+    if (!cfg.tryNames) return cfg;
+    var q = new URLSearchParams(location.search);
+    var a = (q.get("a") || "").trim().slice(0, 24), b = (q.get("b") || "").trim().slice(0, 24);
+    if (a && b) { cfg.names = [a, b]; cfg.title = a + " & " + b; }
+    return cfg;
+  }
   var inline = document.getElementById("invite-config");
   if (inline) boot(JSON.parse(inline.textContent));
-  else if (configUrl) fetch(configUrl).then(function (r) { return r.json(); }).then(boot).catch(function () {
+  else if (configUrl) fetch(configUrl).then(function (r) { return r.json(); }).then(tryNames).then(boot).catch(function () {
     document.body.innerHTML = "<p style='padding:24px'>Could not load this invitation. Please refresh.</p>";
   });
 })();

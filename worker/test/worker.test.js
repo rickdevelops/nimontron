@@ -87,3 +87,8 @@ test("missing secrets -> 500", async () => {
   const res = await worker.fetch(new Request("https://pay.example/api/create-order", { method: "POST", body: "{}" }), {});
   assert.equal(res.status, 500);
 });
+
+test("basic is Rs 499 and full payment only", async () => {
+  assert.equal(amountFor("basic", "full"), 49900);
+  assert.equal((await call("/api/create-order", { plan: "basic", mode: "deposit" })).status, 400);
+});

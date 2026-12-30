@@ -20,18 +20,18 @@
       p: "Couples look you up before they message. Give them one link with your best work, your packages and a Book-on-WhatsApp button, in Bangla and English.",
       l1: "A gallery of your best work", l2: "Packages and prices, the way you want them", l3: "Reviews from your couples",
       l4: "A WhatsApp button with your own number", l5: "Live in about 2 days, works on every phone",
-      price: "₹2,499 founding price", priceNote: "Normally ₹4,999 · live for one year · your own domain at cost + ₹500",
+      price: "₹2,499 founding price", priceNote: "Live for one year · your own domain at cost + ₹500",
       sample: "See a sample site", ask: "Ask for yours",
       fine: "50% to start, the rest when it's live. We use your photos only with your permission.",
-      mockName: "Your Studio", mockType: "Wedding Photography · Kolkata", mockBtn: "Book on WhatsApp",
-      quote: "“It's amazing! All our guests are loving it, and they want one for their own weddings too.”",
+      work: "Website for Interiolance, an interior design studio",
+      quote: "“The website is amazing. Everybody is loving it.”",
       by: "Arnab & Srijita, our first couple",
       heroForm: "Not on Instagram? Use the contact form →",
       closeForm: "Or use the form",
       nextH: "What happens next",
       s1: "We reply, usually within a few hours.",
-      s2: "You get a free preview with your names.",
-      s3: "Like it? Pay 50% to book. The rest after delivery.",
+      s2: "Pick a template and send your names, date and venue.",
+      s3: "Basic is paid in full to book. For bigger plans, 50% now and the rest on delivery.",
       s4: "Your invite goes live, ready to share on WhatsApp."
     },
     bn: {
@@ -40,18 +40,18 @@
       p: "মেসেজ করার আগে দম্পতিরা আপনাকে খুঁজে দেখেন। তাঁদের দিন একটা লিংক: আপনার সেরা কাজ, প্যাকেজ আর হোয়াটসঅ্যাপে বুক করার বোতাম, বাংলা আর ইংরেজিতে।",
       l1: "আপনার সেরা কাজের গ্যালারি", l2: "আপনার মতো করে প্যাকেজ আর দাম", l3: "আপনার দম্পতিদের রিভিউ",
       l4: "আপনার নিজের নম্বরে হোয়াটসঅ্যাপ বোতাম", l5: "মোটামুটি ২ দিনে লাইভ, যেকোনো ফোনে চলে",
-      price: "শুরুর অফার ₹২,৪৯৯", priceNote: "সাধারণত ₹৪,৯৯৯ · এক বছর লাইভ · নিজের ডোমেন হলে খরচ + ₹৫০০",
+      price: "শুরুর অফার ₹২,৪৯৯", priceNote: "এক বছর লাইভ · নিজের ডোমেন হলে খরচ + ₹৫০০",
       sample: "নমুনা সাইট দেখুন", ask: "আপনারটা চাই",
       fine: "শুরু করতে ৫০%, বাকিটা লাইভ হলে। আপনার অনুমতি ছাড়া আপনার ছবি ব্যবহার করা হয় না।",
-      mockName: "আপনার স্টুডিও", mockType: "বিয়ের ফটোগ্রাফি · কলকাতা", mockBtn: "হোয়াটসঅ্যাপে বুক করুন",
-      quote: "“অসাধারণ হয়েছে! আমাদের সব অতিথির খুব পছন্দ হয়েছে, ওঁরাও নিজেদের বিয়েতে এমন একটা চান।”",
+      work: "ইন্টেরিয়র ডিজাইন স্টুডিও ইন্টেরিওল্যান্স-এর জন্য আমাদের বানানো ওয়েবসাইট",
+      quote: "“ওয়েবসাইটটা দারুণ হয়েছে। সবার খুব ভালো লাগছে।”",
       by: "অর্ণব ও সৃজিতা, আমাদের প্রথম দম্পতি",
       heroForm: "ইনস্টাগ্রাম নেই? যোগাযোগ ফর্মটি ব্যবহার করুন →",
       closeForm: "অথবা ফর্মে লিখুন",
       nextH: "এরপর কী হবে",
       s1: "আমরা উত্তর দিই, সাধারণত কয়েক ঘণ্টার মধ্যে।",
-      s2: "আপনাদের নাম দিয়ে একটা বিনামূল্যে নমুনা পাঠাই।",
-      s3: "পছন্দ হলে ৫০% দিয়ে বুক করুন। বাকিটা ডেলিভারির পরে।",
+      s2: "টেমপ্লেট বেছে নিন, নাম, তারিখ আর ভেন্যু পাঠান।",
+      s3: "বেসিকে পুরো টাকা দিয়ে বুক করুন। বড় প্ল্যানে এখন ৫০%, বাকিটা ডেলিভারির সময়।",
       s4: "নিমন্ত্রণ লাইভ হয়ে যায়, হোয়াটসঅ্যাপে পাঠানোর জন্য তৈরি।"
     }
   };
@@ -75,13 +75,8 @@
     ".vx-mock{background:var(--paper,#FBF6EC);color:var(--ink,#22141C);border-radius:20px;box-shadow:0 30px 60px -30px rgba(0,0,0,.7);overflow:hidden;transform:rotate(2deg)}" +
     ".vx-bar{display:flex;gap:6px;padding:10px 14px;background:#EFE4D2}" +
     ".vx-bar i{width:9px;height:9px;border-radius:50%;background:#D9C7AB}" +
-    ".vx-hero{padding:18px 18px 14px;background:linear-gradient(135deg,var(--wine,#4A1324),var(--night,#1A0A10));color:var(--cream,#FBF3E4)}" +
-    ".vx-hero b{display:block;font:600 1.3rem/1.2 var(--f-display,Georgia,serif)}" +
-    ".vx-hero small{display:block;opacity:.8;margin-top:4px}" +
-    ".vx-hero span{display:inline-block;margin-top:12px;background:var(--gold,#E9B65A);color:#1A0A10;border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:700}" +
-    ".vx-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px}" +
-    ".vx-tiles i{aspect-ratio:1;border-radius:8px;background:linear-gradient(135deg,#F4EAD8,#E3CDAA)}" +
-    ".vx-tiles i:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}" +
+    ".vx-work{margin:0;min-width:0;width:100%}.vx-mock img{display:block;width:100%;height:auto}" +
+    ".vx-work figcaption{margin-top:22px;font-size:.92rem;opacity:.85}" +
     ".vx-quote{margin:24px 0 26px;padding:4px 0 4px 18px;border-left:3px solid var(--gold,#E9B65A)}" +
     ".vx-quote p{font:italic 500 1.15rem/1.45 var(--f-display,Georgia,serif);margin:0}" +
     ".vx-quote .vx-by{display:block;margin-top:8px;font-size:.92rem;opacity:.8}" +
@@ -110,9 +105,9 @@
           '<a class="btn btn-ghost vx-ask" href="' + (hasForm ? "#contact" : "https://ig.me/m/nimontron_web") + '"' + (hasForm ? "" : ' target="_blank" rel="noopener"') + ' data-vx="ask"></a></div>' +
         '<p class="vx-fine" data-vx="fine"></p>' +
       '</div>' +
-      '<div class="vx-mock" aria-hidden="true"><div class="vx-bar"><i></i><i></i><i></i></div>' +
-        '<div class="vx-hero"><b data-vx="mockName"></b><small data-vx="mockType"></small><span data-vx="mockBtn"></span></div>' +
-        '<div class="vx-tiles"><i></i><i></i><i></i><i></i><i></i></div></div>' +
+      '<figure class="vx-work"><div class="vx-mock"><div class="vx-bar"><i></i><i></i><i></i></div>' +
+        '<img src="work-interiolance.webp" width="960" height="600" loading="lazy" alt="Home page of the Interiolance interior design website"></div>' +
+        '<figcaption data-vx="work"></figcaption></figure>' +
     '</div></div></section>';
   var faq = document.getElementById("faq");
   if (faq) { faq.insertAdjacentHTML("beforebegin", vendorHtml); } else { main.insertAdjacentHTML("beforeend", vendorHtml); }
