@@ -8,6 +8,13 @@
   "names": [ { "bn": "দেবলীনা", "en": "Debolina" }, { "bn": "ঋতম", "en": "Ritam" } ],
   "joiner": { "bn": "ও", "en": "&" },
   "petalColors": ["#E8A33D", "#F2C14E", "#C2412D", "#F6E1B5"],
+  "photos": [
+    { "src": "mosaic/view.webp", "href": "mosaic/" },
+    { "src": "photos/sample-1.webp" },
+    { "src": "photos/sample-2.webp" },
+    { "src": "photos/sample-3.webp" },
+    { "src": "photos/sample-4.webp" }
+  ],
   "defaultMode": "both",
   "modes": {
     "both": {

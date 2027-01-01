@@ -179,3 +179,12 @@ html[lang="en"] .thanks h3 { font-family: var(--f-display-en); }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes pulse { 0% { transform: scale(.6); opacity: .35; } 100% { transform: scale(2.2); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .ornament, .map-pulse { animation: none; } }
+
+/* photo gallery */
+.photos { margin-top: 30px; text-align: center; }
+.photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.photo-grid a:first-child { grid-column: 1 / -1; }
+.photo-grid img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; }
+.photos .demo-note { font-size: .85rem; color: var(--muted); margin-top: 10px; }
+.photo-grid .mosaic-cover img { aspect-ratio: 760 / 665; }
+.photo-grid .mosaic-cover span { display: block; font-size: .9rem; margin-top: 6px; color: var(--muted); }

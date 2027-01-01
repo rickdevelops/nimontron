@@ -37,9 +37,13 @@
       openMap: "পুরো ম্যাপ খুলুন", addCal: "ক্যালেন্ডারে রাখুন", days: "দিন বাকি", today: "আজই সেই দিন",
       venue: "স্থান", time: "সময়", invitedBy: "নিবেদক", menu: "ভোজের তালিকা", details: "জেনে রাখুন",
       lang: "ভাষা", madeWith: "Made with 💌 by Nimontron", ownEvent: "নিজের অনুষ্ঠানের জন্য এমন নিমন্ত্রণ চান?", msgUs: "মেসেজ করুন",
-      demo: "নমুনা", demoNote: "এটি একটি নমুনা সাইট। আসল সাইটে প্রতিটি উত্তর সঙ্গে সঙ্গে দম্পতির ইমেলে পৌঁছে যায়।",
+      demo: "নমুনা", demoNote: "এটি নমুনা সাইট, তাই কিছু পাঠানো হয়নি। আসল সাইটে অতিথির হোয়াটসঅ্যাপে উত্তর লেখা থাকে, সেন্ড টিপলেই দম্পতির কাছে যায়।",
       viewing: "অতিথিরা পান নিজের লিংক", required: "নামটা লিখে দিন", pickOne: "অন্তত একটি অনুষ্ঠান বেছে নিন",
-      landmarks: "কাছেই"
+      landmarks: "কাছেই",
+      waSend: "হোয়াটসঅ্যাপে জানিয়ে দিন", waSub: "উত্তরটা হোয়াটসঅ্যাপে সরাসরি পরিবারের কাছে যাবে।",
+      waThanks: "আর একটা ধাপ বাকি", waThanksSub: "হোয়াটসঅ্যাপে আপনার উত্তর লেখা আছে। সেখানে সেন্ড টিপলে তবেই পৌঁছবে।", waAgain: "হোয়াটসঅ্যাপ খুলুন",
+      waTitle: "নিমন্ত্রণের উত্তর", waName: "নাম", waGuests: "মোট কতজন", waEvents: "অনুষ্ঠান", waNote: "শুভেচ্ছা",
+      photos: "আমাদের ছবি", zoomMosaic: "ছুঁয়ে বড় করে দেখুন", photoDemo: "নমুনা ছবি। আপনাদের সাইটে থাকবে আপনাদের ছবি।"
     },
     en: {
       events: "Events", rsvp: "Will you join us?", rsvpSub: "Please let us know so we can plan for you.",
@@ -49,9 +53,13 @@
       openMap: "Open full map", addCal: "Add to calendar", days: "days to go", today: "It's today",
       venue: "Venue", time: "Time", invitedBy: "With love from", menu: "On the menu", details: "Good to know",
       lang: "Language", madeWith: "Made with 💌 by Nimontron", ownEvent: "Want an invite like this for your event?", msgUs: "Message us",
-      demo: "Demo", demoNote: "This is a demo site. On a real site, every RSVP reaches the couple by email instantly.",
+      demo: "Demo", demoNote: "This is a demo, so nothing was sent. On a real site the reply opens in the guest's WhatsApp, and pressing Send takes it to the couple.",
       viewing: "Each side gets its own link", required: "Please add your name", pickOne: "Pick at least one event",
-      landmarks: "Nearby"
+      landmarks: "Nearby",
+      waSend: "Reply on WhatsApp", waSub: "Your reply goes straight to the family on WhatsApp.",
+      waThanks: "One more step", waThanksSub: "Your reply is written in WhatsApp. It reaches the family only when you press Send there.", waAgain: "Open WhatsApp",
+      waTitle: "RSVP", waName: "Name", waGuests: "Guests", waEvents: "Events", waNote: "Note",
+      photos: "Our photos", zoomMosaic: "Tap to zoom into the mosaic", photoDemo: "Sample pictures. Your site shows your own photos."
     }
   };
 
@@ -92,6 +100,27 @@
   }
   function mapLink(v) {
     return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(v.mapQuery || t(v.address));
+  }
+
+  /* ---------- RSVP on WhatsApp (optional) ----------
+     Config: "rsvpWhatsApp": "919XXXXXXXXX" (country code + number), at the top level or inside one mode
+     so each family gets its own replies. The guest's own WhatsApp opens with the reply written; the guest
+     presses Send. Nothing passes through Nimontron. Without the field, or with "rsvp": false, nothing changes.
+     The number is readable by anyone who has the page: get the couple's yes in writing first. */
+  function waNumber() {
+    var cfg = state.cfg, m = cfg.modes && cfg.modes[state.mode];
+    var n = String((m && m.rsvpWhatsApp) || cfg.rsvpWhatsApp || "").replace(/\D/g, "").replace(/^0+/, "");
+    return n.length === 10 ? "91" + n : n;
+  }
+  function waLink(p) {
+    var lines = [u("waTitle") + ": " + t(state.cfg.title), u("waName") + ": " + p.name, u(p.attending ? "attending" : "notAttending")];
+    if (p.attending) {
+      lines.push(u("waGuests") + ": " + num(p.guests));
+      var names = state.cfg.events.filter(function (e) { return p.events.indexOf(e.id) > -1; }).map(function (e) { return t(e.name); });
+      if (names.length) lines.push(u("waEvents") + ": " + names.join(", "));
+    }
+    if (p.note.trim()) lines.push(u("waNote") + ": " + p.note.trim());
+    return "https://wa.me/" + waNumber() + "?text=" + encodeURIComponent(lines.join("\n"));
   }
 
   /* ---------- generated artwork ---------- */
@@ -192,7 +221,7 @@
     root.id = "invite";
     document.documentElement.lang = state.lang === "bn" ? "bn" : "en";
     document.title = t(cfg.pageTitle || cfg.title);
-    var b = block(state.mode), evs = eventsForMode(), html = [];
+    var b = block(state.mode), evs = eventsForMode(), html = [], wa = waNumber();
 
     // top bar
     html.push('<header class="topbar"><a class="demo-tag" href="' + esc(cfg.homeUrl || "index.html") + '">' + (cfg.demo ? u("demo") + " · " : "") + "Nimontron</a>" +
@@ -239,6 +268,16 @@
     });
     html.push("</section>");
 
+    // photos (only when the config lists them); relative paths or https links only
+    var pics = (cfg.photos || []).filter(function (p) { return /^(https:\/\/|[\w-]+(\/[\w.-]+)*\.(webp|jpe?g|png)$)/i.test(p.src || ""); });
+    if (pics.length) {
+      html.push('<section class="photos">' + divider() + "<h2>" + u("photos") + '</h2><div class="photo-grid">' +
+        pics.map(function (p, i) {
+          var mos = p.href === "mosaic/"; // the zoomable photo mosaic page, used as the cover
+          return '<a' + (mos ? ' class="mosaic-cover"' : "") + ' href="' + esc(mos ? p.href : p.src) + '" target="_blank" rel="noopener"><img src="' + esc(p.src) + '" alt="' + esc(p.alt ? t(p.alt) : u("photos") + " " + num(i + 1)) + '" loading="lazy">' + (mos ? "<span>" + u("zoomMosaic") + "</span>" : "") + "</a>";
+        }).join("") + "</div>" + (cfg.demo ? '<p class="demo-note">' + u("photoDemo") + "</p>" : "") + "</section>");
+    }
+
     // menu (aiburobhat, annaprashan, reception)
     if (cfg.menu) {
       html.push('<section class="menu">' + divider() + "<h2>" + u("menu") + "</h2><ul>" +
@@ -253,10 +292,10 @@
     if (b.kids || cfg.kids) html.push('<section class="kids"><p>' + esc(t(b.kids || cfg.kids)) + "</p></section>");
 
     // RSVP (left out when the plan has none)
-    if (cfg.rsvp !== false) html.push('<section class="rsvp" id="rsvp"><h2>' + u("rsvp") + "</h2><p class='sub'>" + u("rsvpSub") + "</p>" +
+    if (cfg.rsvp !== false) html.push('<section class="rsvp" id="rsvp"><h2>' + u("rsvp") + "</h2><p class='sub'>" + u(wa ? "waSub" : "rsvpSub") + "</p>" +
       '<form id="rsvp-form" novalidate>' +
       '<label for="r-name">' + u("name") + '</label><input id="r-name" name="name" autocomplete="name" required>' +
-      '<label for="r-phone">' + u("phone") + '</label><input id="r-phone" name="phone" inputmode="tel" autocomplete="tel">' +
+      (wa ? "" : '<label for="r-phone">' + u("phone") + '</label><input id="r-phone" name="phone" inputmode="tel" autocomplete="tel">') +
       '<fieldset class="attend"><legend class="sr">' + u("rsvp") + "</legend>" +
       '<label class="chip"><input type="radio" name="att" value="yes" id="r-yes" checked><span>' + u("attending") + "</span></label>" +
       '<label class="chip"><input type="radio" name="att" value="no" id="r-no"><span>' + u("notAttending") + "</span></label></fieldset>" +
@@ -267,9 +306,10 @@
       }).join("") + "</fieldset>" : "") + "</div>" +
       '<label for="r-note">' + u("note") + '</label><textarea id="r-note" rows="2"></textarea>' +
       '<p class="form-err" id="r-err" role="alert"></p>' +
-      '<button class="send" type="submit" id="r-send">' + u("send") + "</button></form>" +
+      '<button class="send" type="submit" id="r-send">' + u(wa ? "waSend" : "send") + "</button></form>" +
       '<div class="thanks" id="r-thanks" hidden>' + ornament({ size: 120, rings: [{ n: 10, r: 14, len: 20, w: 9 }, { n: 20, r: 38, len: 14, w: 6, dot: true }] }) +
-      "<h3>" + u("thanks") + "</h3><p>" + u("thanksSub") + "</p>" + (cfg.demo ? '<p class="demo-note">' + u("demoNote") + "</p>" : "") + "</div></section>");
+      "<h3>" + u(wa ? "waThanks" : "thanks") + "</h3>" + (wa || !cfg.demo ? "<p>" + u(wa ? "waThanksSub" : "thanksSub") + "</p>" : "") +
+      (wa ? '<p><a class="cal-btn" id="r-wa" href="#" target="_blank" rel="noopener">' + u("waAgain") + "</a></p>" : cfg.demo ? '<p class="demo-note">' + u("demoNote") + "</p>" : "") + "</div></section>");
 
     // footer
     html.push('<footer class="foot">' + divider() + (b.hosts ? "<p>" + esc(t(b.hosts)) + "</p>" : "") +
@@ -304,11 +344,13 @@
       if (!name) { err.textContent = u("required"); root.querySelector("#r-name").focus(); return; }
       if (root.querySelector("#r-yes").checked && root.querySelector(".which") && !picked.length) { err.textContent = u("pickOne"); return; }
       err.textContent = "";
-      var payload = { name: name, phone: root.querySelector("#r-phone").value, attending: root.querySelector("#r-yes").checked,
+      var phone = root.querySelector("#r-phone"), waBtn = root.querySelector("#r-wa");
+      var payload = { name: name, phone: phone ? phone.value : "", attending: root.querySelector("#r-yes").checked,
         guests: +out.getAttribute("data-v"), events: picked.map(function (p) { return p.value; }), note: root.querySelector("#r-note").value, mode: state.mode };
       if (typeof window.NIMONTRON_RSVP === "function") { try { window.NIMONTRON_RSVP(payload, state.cfg); } catch (x) {} }
       form.hidden = true; root.querySelector("#r-thanks").hidden = false;
       root.querySelector("#r-thanks").scrollIntoView({ behavior: "smooth", block: "center" });
+      if (waBtn) { waBtn.href = waLink(payload); waBtn.click(); }
     });
   }
 
